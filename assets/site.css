@@ -18,7 +18,14 @@ img{display:block;max-width:100%;height:auto}
 
 .nav{position:sticky;top:0;z-index:10;background:rgb(255 255 255/.86);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px)}
 .bar{display:flex;align-items:center;justify-content:space-between;height:48px;max-width:1024px;margin:0 auto;padding:0 22px}
-.logo{padding:12px 0}
+.logo{display:block;padding:9px 0}
+/* The logo, drawn at a size and offset where its strokes land on whole screen pixels at each display scale. */
+.mark{display:block;width:74px;height:30px;--w:72;--x:-.1px}
+.mark g{--k:calc(var(--w)/642.589);transform:translate(var(--x),calc(28px - 243.25px*var(--k))) scale(var(--k))}
+@media(resolution:1dppx){.mark{--w:72.7;--x:.9px}}
+@media(resolution:1.25dppx){.mark{--w:70.1;--x:.672px}}
+@media(resolution:1.5dppx){.mark{--w:71.26;--x:.547px}}
+@media(resolution:1.75dppx){.mark{--w:72.1;--x:.457px}}
 .links{display:flex}
 .links a{padding:14px clamp(12px,1.9vw,24px);font-size:13px;line-height:20px;white-space:nowrap;color:#333336}
 .links a:hover,.menu summary:hover,.last a:hover{color:#000;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
