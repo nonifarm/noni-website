@@ -1,14 +1,22 @@
 // noni.farm
 (() => {
-  // Menu: close after choosing, on Escape, or on a click outside.
-  const menu = document.querySelector('.menu');
-  if (menu) {
-    menu.addEventListener('click', e => { if (e.target.closest('a')) menu.open = false; });
-    document.addEventListener('click', e => { if (!menu.contains(e.target)) menu.open = false; });
-    document.addEventListener('keydown', e => {
-      if (e.key === 'Escape' && menu.open) { menu.open = false; menu.querySelector('summary').focus(); }
+  // Menus are native popovers: opening, Escape and a click outside need no script.
+  document.querySelectorAll('.pop').forEach(pop => {
+    if (!pop.hidePopover) return;
+    pop.addEventListener('click', e => {
+      const a = e.target.closest('a');
+      if (!a) return;
+      if (a.hasAttribute('aria-current')) e.preventDefault();
+      pop.hidePopover();
     });
-  }
+    // Close when the keyboard moves on to the page behind.
+    pop.addEventListener('focusout', e => {
+      const to = e.relatedTarget;
+      if (to && !pop.contains(to) && to.getAttribute('popovertarget') !== pop.id) pop.hidePopover();
+    });
+    // The two menus belong to different widths.
+    matchMedia('(max-width:833px)').addEventListener('change', () => pop.hidePopover());
+  });
   // Assistant example: each chip shows its own question and reply.
   const demo = document.querySelector('[data-demo]');
   if (demo) {
