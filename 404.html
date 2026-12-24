@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>noni</title>
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css">
+<script>
+// Addresses from the previous site now live on the home page.
+(function () {
+  var m = location.pathname.match(/^\/(en\/|ja\/|zh\/)?(phone|computer|earbuds|software|news)\.html$/);
+  if (m) location.replace('/' + (m[1] || '') + { phone: '#phone', computer: '#book', earbuds: '#buds', software: '#ai', news: '' }[m[2]]);
+})();
+</script>
+</head>
+<body>
+<header class="nav"><div class="bar"><a class="logo" href="/" aria-label="noni"><img src="/assets/noni-black-logo.svg" alt="noni" width="52" height="20"></a></div></header>
+<main class="company"><h1>페이지가 없습니다</h1><p>주소를 다시 확인해 주세요. This page doesn’t exist.</p><a class="back" href="/">noni.farm</a></main>
+</body>
+</html>
