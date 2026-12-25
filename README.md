@@ -16,6 +16,5 @@ The site sets no cookies, has no analytics and loads nothing from other hosts. T
 
 ## When noni 2.0 is in the App Store
 
-1. In `index.html`, both lines with `class="status"` become links:
-   `<a class="status" href="https://apps.apple.com/app/id6788587285">Get noni on the App Store</a>`
-2. In the `<head>` of `index.html`: `<meta name="apple-itunes-app" content="app-id=6788587285">`
+1. In `index.html`, delete the line under the first button ("This page shows version 2.0 …").
+2. If wanted, in its `<head>`: `<meta name="apple-itunes-app" content="app-id=6788587285">`, Safari's own banner on an iPhone.
