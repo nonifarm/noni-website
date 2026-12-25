@@ -10,11 +10,12 @@ GitHub Pages serves the `main` branch, so a push to `main` publishes it. `CNAME`
 - `privacy/`, `support/`: the App Store needs both addresses. They say the same as `docs/appstore/` in the app's repository. Change both together.
 - `assets/demo.js`: the example on the first page. Its answers are written there.
 - `assets/site.css`: black and white only, in both appearances. What can be pressed is a capsule. Only the phone has a shadow.
+- `assets/app-store-black.svg`, `-white.svg`: Apple's official badge (white on the dark page). Apple's rules: do not change it, one on a page, at least 40 px high, and the credit line at the foot stays. https://developer.apple.com/app-store/marketing/guidelines/
 - `assets/elms-sans.woff2`: Elms Sans (SIL Open Font License), Latin letters only.
 
 The site sets no cookies, has no analytics and loads nothing from other hosts. The privacy policy says so, and the Content-Security-Policy in every page holds it to that.
 
 ## When noni 2.0 is in the App Store
 
-1. In `index.html`, delete the line under the first button ("This page shows version 2.0 …").
+1. In `index.html`, delete the line under the App Store badge ("This page shows version 2.0 …").
 2. If wanted, in its `<head>`: `<meta name="apple-itunes-app" content="app-id=6788587285">`, Safari's own banner on an iPhone.

@@ -70,7 +70,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .top nav a, .foot nav a { display: inline-flex; align-items: center; min-height: 44px; padding-inline: 14px; text-decoration: none; }
 .top nav a:hover, .foot nav a:hover, nav a[aria-current] { text-decoration: underline; }
 .foot { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 12px 24px; margin-top: var(--turn); padding-block: 32px 48px; }
-.foot p { grid-column: 1 / -1; color: var(--muted); font-size: .875rem; }
+.foot p { grid-column: 1 / -1; max-width: 60em; color: var(--muted); font-size: .875rem; }
 
 /* The opening */
 .hero {
@@ -86,10 +86,10 @@ h1 {
   text-wrap: balance;
 }
 .lead { max-width: 34em; margin-top: 1.6em; font-size: clamp(1.0625rem, 1.5vw, 1.25rem); text-wrap: pretty; }
-.get { display: inline-flex; align-items: center; gap: .6em; margin-top: 1.9rem; padding: .82em 1.35em .86em 1.15em; border-radius: 99px; background: var(--ink); color: var(--inverse); font: 600 clamp(.875rem, 4.5vw, 1.1875rem)/1.3 var(--display); letter-spacing: -.01em; word-spacing: -.12em; text-decoration: none; white-space: nowrap; }
-.get:hover { opacity: .84; }
-.get + .fine { margin-top: 14px; }
-.steps + .get { margin-top: clamp(48px, 6vw, 80px); }
+/* Apple's own badge, as it comes: not changed, one on the page, with a quarter of its height free around it. */
+.get { display: inline-block; margin-top: 2rem; border-radius: 10px; }
+.get img { display: block; width: auto; height: 56px; }
+.get + .fine { margin-top: 18px; }
 
 /* The example: the app's own conversation screen on an iPhone. Everything on it is measured in
    points of the real screen, 402 by 874, and --u is how large a point is here. */
