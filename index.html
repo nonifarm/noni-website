@@ -39,6 +39,9 @@
 <symbol id="battery-medium" viewBox="0 0 24 24"><path d="M10 14v-4" /> <path d="M22 14v-4" /> <path d="M6 14v-4" /> <rect x="2" y="6" width="16" height="12" rx="2" /></symbol>
 <symbol id="trash-2" viewBox="0 0 24 24"><path d="M3 6h18"/> <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/> <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/> <line x1="10" x2="10" y1="11" y2="17"/> <line x1="14" x2="14" y1="11" y2="17"/></symbol>
 <symbol id="file-text" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M10 9H8" /> <path d="M16 13H8" /> <path d="M16 17H8" /></symbol>
+<symbol id="history" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></symbol>
+<symbol id="settings" viewBox="0 0 24 24"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="arrow-up" viewBox="0 0 24 24"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></symbol>
 <symbol id="square-pen" viewBox="0 0 24 24"><path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" /> <path d="M18.375 2.625a1 1 0 0 1 3 3l-9.013 9.014a2 2 0 0 1-.853.505l-2.873.84a.5.5 0 0 1-.62-.62l.84-2.873a2 2 0 0 1 .506-.852z" /></symbol>
 <symbol id="copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/> <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></symbol>
 <symbol id="check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
@@ -56,17 +59,16 @@
     <p class="lead">Ask for an event, a timer, a message or a piece of code, and noni does it. The AI model runs on the phone itself, so your conversations are not sent to an AI service.</p>
     <p class="status">noni 2.0 is coming to the App Store</p>
   </div>
-  <div class="try">
-    <div class="demo" id="demo">
-      <div class="demo-bar"><svg class="mark" aria-hidden="true"><use href="#noni"/></svg><button type="button" class="again" aria-label="Start the example over" hidden><svg class="ic" aria-hidden="true"><use href="#square-pen"/></svg></button></div>
+  <div class="demo" id="demo">
+    <div class="screen">
+      <div class="phone-top" aria-hidden="true"><span>9:41</span><i></i><svg viewBox="0 0 78 14"><path d="M1.5 9.5v3M6.5 7v5.5M11.5 4.5v8M16.5 1.5v11"/><path d="M27 5.2a11.4 11.4 0 0 1 15 0M29.9 8.6a7 7 0 0 1 9.2 0M33.2 11.8a2.4 2.4 0 0 1 2.6 0"/><rect x="51" y="1" width="23" height="12" rx="3.6"/><rect class="full" x="53.4" y="3.4" width="18.2" height="7.2" rx="1.6"/><path d="M76.6 5.6v2.8"/></svg></div>
+      <div class="demo-bar"><span class="deco" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="#history"/></svg></span><svg class="mark" aria-hidden="true"><use href="#noni"/></svg><span class="deco" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="#settings"/></svg></span><button type="button" class="again" aria-label="Start the example over" disabled><svg class="ic" aria-hidden="true"><use href="#square-pen"/></svg></button></div>
       <div class="log" tabindex="0" role="group" aria-label="Example conversation">
         <p class="me">Add lunch with Minji tomorrow at noon</p>
         <div class="did"><span class="disc"><svg class="ic" aria-hidden="true"><use href="#calendar-plus"/></svg></span><p><b>Event added</b><span>Tomorrow at 12:00 PM · Lunch with Minji</span></p></div>
         <p class="it">Lunch with Minji is on your calendar for tomorrow at noon.</p>
       </div>
-      <div class="picks" role="group" aria-label="Examples to try" hidden>
-        <button type="button" data-play="lunch">Add a lunch</button><button type="button" data-play="code">Write code</button><button type="button" data-play="open">Open a site</button><button type="button" data-play="peanuts">Remember this</button>
-      </div>
+      <div class="field" aria-hidden="true"><span class="typed"></span><span class="send"><svg class="ic" aria-hidden="true"><use href="#arrow-up"/></svg></span></div>
       <div class="sheet" role="dialog" aria-labelledby="sheet-title" hidden>
         <div class="sheet-card">
           <span class="disc strong"><svg class="ic" aria-hidden="true"><use href="#zap"/></svg></span>
@@ -78,7 +80,12 @@
       </div>
       <p class="live" aria-live="polite"></p>
     </div>
-    <p class="demo-note">An example with written answers. In the app they come from the model on your iPhone.</p>
+  </div>
+  <div class="picks">
+    <div class="picks-row" role="group" aria-label="Examples to try" hidden>
+      <button type="button" data-play="lunch">Add a lunch</button><button type="button" data-play="code">Write code</button><button type="button" data-play="open">Open a site</button><button type="button" data-play="peanuts">Remember this</button>
+    </div>
+    <p class="fine">An example with written answers. In the app they come from the model on your iPhone.</p>
   </div>
 </section>
 
@@ -150,7 +157,7 @@
 <footer class="foot wrap">
   <svg aria-hidden="true"><use href="#noni"/></svg>
   <nav aria-label="Footer"><a href="/support/">Support</a><a href="/privacy/">Privacy</a></nav>
-  <p>© 2026 Soeul Choi. iPhone, Apple Maps and iCloud are trademarks of Apple Inc.</p>
+  <p>© 2026 noni. iPhone, Apple Maps and iCloud are trademarks of Apple Inc.</p>
 </footer>
 </body>
 </html>

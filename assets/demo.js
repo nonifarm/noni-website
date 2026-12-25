@@ -3,8 +3,8 @@
 (() => {
   const demo = document.getElementById("demo");
   if (!demo) return;
-  const log = demo.querySelector(".log"), picks = demo.querySelector(".picks"), again = demo.querySelector(".again");
-  const sheet = demo.querySelector(".sheet"), live = demo.querySelector(".live");
+  const log = demo.querySelector(".log"), picks = document.querySelector(".picks-row"), again = demo.querySelector(".again");
+  const sheet = demo.querySelector(".sheet"), live = demo.querySelector(".live"), typed = demo.querySelector(".typed");
   const still = matchMedia("(prefers-reduced-motion: reduce)");
 
   const tomorrow = () => {
@@ -146,7 +146,18 @@
       line.removeAttribute("aria-hidden");
     };
     let busy;
+    typed.textContent = "";
+    demo.classList.remove("running");
     try {
+      if (!still.matches) {
+        for (const letter of example.ask) {
+          typed.textContent += letter;
+          await wait(24);
+        }
+        await wait(320);
+      }
+      typed.textContent = "";
+      demo.classList.add("running");
       add(make("p", "me", example.ask));
       await wait(420);
       busy = add(busyRow("Thinking"));
@@ -180,6 +191,8 @@
     } catch (error) {
       if (!(error instanceof Left)) throw error;
       busy?.remove();
+    } finally {
+      if (mine === run) demo.classList.remove("running");
     }
   };
 
@@ -187,10 +200,11 @@
     run += 1;
     sheet.hidden = true;
     log.replaceChildren();
-    live.textContent = "";
+    live.textContent = typed.textContent = "";
+    demo.classList.remove("running");
   };
 
-  picks.hidden = again.hidden = false;
+  picks.hidden = again.disabled = false;
   picks.addEventListener("click", (event) => {
     const name = event.target.closest("[data-play]")?.dataset.play;
     if (name) play(name);
