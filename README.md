@@ -9,7 +9,7 @@ GitHub Pages serves the `main` branch, so a push to `main` publishes it. `CNAME`
 - `index.html`: the first page. It is a conversation: the questions are the app's black bubbles, noni answers on the left.
 - `privacy/`, `support/`: the App Store needs both addresses. They say the same as `docs/appstore/` in the app's repository. Change both together.
 - `assets/demo.js`: the example on the first page. Its answers are written there.
-- `assets/site.css`: black and white only, in both appearances. What can be pressed is a capsule. No shadows.
+- `assets/site.css`: black and white only, in both appearances. What can be pressed is a capsule. Only the phone has a shadow.
 - `assets/elms-sans.woff2`: Elms Sans (SIL Open Font License), Latin letters only.
 
 The site sets no cookies, has no analytics and loads nothing from other hosts. The privacy policy says so, and the Content-Security-Policy in every page holds it to that.
