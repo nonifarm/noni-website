@@ -13,6 +13,8 @@ GitHub Pages serves the `main` branch, so a push to `main` publishes it. `CNAME`
 - `assets/app-store-black.svg`, `-white.svg`: Apple's official badge (white on the dark page). Apple's rules: do not change it, one on a page, at least 40 px high, and the credit line at the foot stays. https://developer.apple.com/app-store/marketing/guidelines/
 - `assets/elms-sans.woff2`: Elms Sans (SIL Open Font License), Latin letters only.
 
+Browsers keep files for ten minutes. So that an old `site.css` never meets a new page, its address in every page ends with `?v=` and the first 8 characters of its SHA-256 (`shasum -a 256 assets/site.css`). The same goes for `demo.js`. Change them whenever the file changes.
+
 The site sets no cookies, has no analytics and loads nothing from other hosts. The privacy policy says so, and the Content-Security-Policy in every page holds it to that.
 
 ## When noni 2.0 is in the App Store
