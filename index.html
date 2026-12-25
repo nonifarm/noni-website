@@ -1,106 +1,156 @@
 <!doctype html>
-<html lang="ko">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>noni</title>
-<meta name="description" content="noni는 스마트폰, 컴퓨터, 웨어러블과 AI, 소셜 네트워크 서비스를 만드는 회사입니다.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<title>noni: an AI assistant that stays on your iPhone</title>
+<meta name="description" content="Ask noni for an event, a timer, a message or a piece of code. The AI model runs on your iPhone, with no account.">
 <link rel="canonical" href="https://noni.farm/">
-<link rel="alternate" hreflang="ko" href="https://noni.farm/">
-<link rel="alternate" hreflang="en" href="https://noni.farm/en/">
-<link rel="alternate" hreflang="ja" href="https://noni.farm/ja/">
-<link rel="alternate" hreflang="zh-Hans" href="https://noni.farm/zh/">
-<link rel="alternate" hreflang="x-default" href="https://noni.farm/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="noni">
-<meta property="og:title" content="noni">
-<meta property="og:description" content="noni는 스마트폰, 컴퓨터, 웨어러블과 AI, 소셜 네트워크 서비스를 만드는 회사입니다.">
+<meta property="og:title" content="noni: an AI assistant that stays on your iPhone">
+<meta property="og:description" content="Ask noni for an event, a timer, a message or a piece of code. The AI model runs on your iPhone, with no account.">
 <meta property="og:url" content="https://noni.farm/">
-<meta property="og:image" content="https://noni.farm/assets/img/og.png">
+<meta property="og:image" content="https://noni.farm/assets/share.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#ffffff">
-<link rel="icon" href="assets/favicon.svg?v=3" type="image/svg+xml">
-<link rel="apple-touch-icon" href="assets/img/icon.png?v=2">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="assets/site.css?v=3">
-<script src="assets/site.js?v=2" defer></script>
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/icon-180.png">
+<link rel="preload" href="/assets/elms-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/demo.js" defer></script>
 </head>
 <body>
-<a class="skip" href="#main">본문으로 건너뛰기</a>
-<header class="nav">
-  <div class="bar">
-    <a class="logo" href="./index.html" aria-label="noni"><svg class="mark" width="74" height="30" aria-hidden="true"><g transform="translate(0 .7) scale(.112)"><g id="noni"><path d="M132.8251953,80.6748047q-17.324707-11.0244141-39.0249023-11.0249024-19.9504395,0-36.2250977,10.5-11.7610474,7.5877076-20.125,18.6673584v-23.5672607H0v168h37.4501953v-88.2001953q0-14.3466797,6.4750977-26.074707,6.4724121-11.7224122,17.324707-18.550293,10.8449707-6.824707,24.1503906-6.824707,13.2971192,0,24.1499024,6.4750976,10.8442382,6.4804688,17.1499023,17.324707,6.300293,10.8530274,6.2998047,24.1499024v91.7001953h37.4501953v-91.7001953q0-23.0998535-10.1499023-41.4746094Q150.1445312,91.7001953,132.8251953,80.6748047Z"/><path d="M329.1704102,81.5498047q-20.4748536-11.8945313-46.0249024-11.8999024-24.8554687,0-45.5,11.8999024-20.6557617,11.9033203-32.7250976,32.2001953-12.0747071,20.3027344-12.0751954,45.5,0,24.8554688,12.0751954,45.3251953,12.074707,20.4748535,32.7250976,32.375,20.6469727,11.8945313,45.8500977,11.8999024,25.199707,0,45.6748047-11.8999024,20.4748535-11.8945312,32.5498046-32.375,12.0754395-20.4755859,12.0751954-45.3251953,0-25.199707-12.0751954-45.5Q349.6455078,93.4553223,329.1704102,81.5498047ZM330.3955078,187.4248047q-7.3498535,12.7807617-19.6000976,20.125-12.2556153,7.3505859-27.2998047,7.3500976-15.4057618,0-27.6503907-7.3500976-12.2548828-7.3498535-19.5996093-20.125-7.350586-12.7719727-7.3500977-28.1748047,0-15.75,7.3500977-28.3500977,7.3498535-12.5998535,19.7749023-20.125,12.4196777-7.5219726,27.4750977-7.5249023,15.0439453,0,27.2998047,7.5249023,12.2475586,7.5307618,19.6000976,20.125,7.3498535,12.5998536,7.3500977,28.3500977Q337.7456055,174.6557617,330.3955078,187.4248047Z"/><path d="M529.7177734,80.6748047q-17.324707-11.0244141-39.0249023-11.0249024-19.9504395,0-36.2250977,10.5-11.7610473,7.5877076-20.125,18.6673584v-23.5672607h-37.4501953v168h37.4501953v-88.2001953q0-14.3466797,6.4750977-26.074707,6.4724121-11.7224122,17.324707-18.550293,10.8449707-6.824707,24.1503906-6.824707,13.2971192,0,24.1499024,6.4750976,10.8442383,6.4804688,17.1499023,17.324707,6.300293,10.8530274,6.2998047,24.1499024v91.7001953h37.4501953v-91.7001953q0-23.0998535-10.1503906-41.4746094Q547.0373535,91.7001953,529.7177734,80.6748047Z"/><rect x="601.9882812" y="75.25" width="36.0498047" height="168"/><path d="M620.1884766,44.7998047q9.449707,0,15.9248047-6.4746094,6.4731445-6.4724121,6.4755859-15.5751953,0-9.449707-6.4755859-16.1000977-6.4804688-6.6445312-15.9248047-6.6499023-9.4497071,0-15.9248047,6.6499023-6.4804688,6.6525879-6.475586,16.1000977,0,9.1054687,6.475586,15.5751953Q610.7353516,44.8056641,620.1884766,44.7998047Z"/></g></g></svg></a>
-    <nav class="links" aria-label="주 메뉴">
-      <a href="#phone">스마트폰</a><a href="#book">컴퓨터</a><a href="#buds">웨어러블</a><a href="#ai">AI</a><a href="#na">소셜</a><a href="#company">회사</a>
-    </nav>
-    <button class="lang" type="button" popovertarget="langs" aria-label="언어: 한국어">한국어<svg width="10" height="6" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button>
-    <button class="burger" type="button" popovertarget="menu" aria-label="메뉴"></button>
-    <nav class="pop drop" id="langs" popover aria-label="언어">
-      <a href="index.html" hreflang="ko" lang="ko" aria-current="true">한국어</a><a href="en/index.html" hreflang="en" lang="en">English</a><a href="ja/index.html" hreflang="ja" lang="ja">日本語</a><a href="zh/index.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a>
-    </nav>
-    <div class="pop sheet" id="menu" popover>
-      <nav class="big" aria-label="주 메뉴">
-        <a href="#phone">스마트폰</a><a href="#book">컴퓨터</a><a href="#buds">웨어러블</a><a href="#ai">AI</a><a href="#na">소셜</a><a href="#company">회사</a>
-      </nav>
-      <nav class="row" aria-label="언어">
-        <a href="index.html" hreflang="ko" lang="ko" aria-current="true">한국어</a><a href="en/index.html" hreflang="en" lang="en">English</a><a href="ja/index.html" hreflang="ja" lang="ja">日本語</a><a href="zh/index.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a>
-      </nav>
-    </div>
-  </div>
+<svg class="sprite" aria-hidden="true">
+<symbol id="noni" viewBox="0 0 642.75 249.25"><g transform="translate(-638.5 -415.25)"><path d="M771.5307617,496.2497559q-17.324707-11.0244141-39.0249023-11.0249024-19.9504395,0-36.2250977,10.5-11.7610473,7.5877075-20.125,18.6673584v-23.5672607h-37.4501953v168h37.4501953v-88.2001953q0-14.3466797,6.4750977-26.0747071,6.4724121-11.7224121,17.324707-18.5502929,10.8449707-6.8247071,24.1503906-6.8247071,13.2971192,0,24.1499024,6.4750977,10.8442383,6.4804687,17.1499023,17.324707,6.300293,10.8530274,6.2998047,24.1499024v91.7001953h37.4501953v-91.7001953q0-23.0998536-10.1499023-41.4746094Q788.8500977,507.2751465,771.5307617,496.2497559Z"/><path d="M967.8759766,497.1247559q-20.4748536-11.8945313-46.0249024-11.8999024-24.8554687,0-45.5,11.8999024-20.6557617,11.9033203-32.7250976,32.2001953-12.0747071,20.3027343-12.0751953,45.5,0,24.8554687,12.0751953,45.3251953,12.074707,20.4748535,32.7250976,32.375,20.6469727,11.8945312,45.8500977,11.8999023,25.199707,0,45.6748047-11.8999023,20.4748535-11.8945313,32.5498047-32.375,12.0754394-20.475586,12.0751953-45.3251953,0-25.1997071-12.0751953-45.5Q988.3510742,509.0302734,967.8759766,497.1247559ZM969.1010742,602.9997559q-7.3498535,12.7807617-19.6000976,20.125-12.2556153,7.3505859-27.2998047,7.3500976-15.4057617,0-27.6503906-7.3500976-12.2548829-7.3498536-19.5996094-20.125-7.350586-12.7719727-7.3500977-28.1748047,0-15.75,7.3500977-28.3500977,7.3498535-12.5998535,19.7749023-20.125,12.4196778-7.5219726,27.4750977-7.5249023,15.0439453,0,27.2998047,7.5249023,12.2475586,7.5307617,19.6000976,20.125,7.3498535,12.5998535,7.3500977,28.3500977Q976.4511719,590.2307129,969.1010742,602.9997559Z"/><path d="M1168.4233398,496.2497559q-17.324707-11.0244141-39.0249023-11.0249024-19.9504395,0-36.2250977,10.5-11.7610473,7.5877075-20.125,18.6673584v-23.5672607h-37.4501953v168h37.4501953v-88.2001953q0-14.3466797,6.4750977-26.0747071,6.4724121-11.7224121,17.324707-18.5502929,10.8449707-6.8247071,24.1503907-6.8247071,13.2971191,0,24.1499023,6.4750977,10.8442383,6.4804687,17.1499023,17.324707,6.300293,10.8530274,6.2998047,24.1499024v91.7001953h37.4501953v-91.7001953q0-23.0998536-10.1503906-41.4746094Q1185.7429199,507.2751465,1168.4233398,496.2497559Z"/><path d="M1240.6938477,490.8249512h36.0498047v168.0h-36.0498047Z"/><path d="M1258.894043,460.3747559q9.449707,0,15.9248047-6.4746094,6.4731445-6.4724121,6.4755859-15.5751953,0-9.4497071-6.4755859-16.1000977-6.4804688-6.6445312-15.9248047-6.6499023-9.4497071,0-15.9248047,6.6499023-6.4804688,6.6525879-6.475586,16.1000977,0,9.1054687,6.475586,15.5751953Q1249.440918,460.3806152,1258.894043,460.3747559Z"/></g></symbol>
+<symbol id="calendar-plus" viewBox="0 0 24 24"><path d="M16 18h6" /> <path d="M16 2v3" /> <path d="M19 15v6" /> <path d="M21 11.5V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h8.3" /> <path d="M3 9h18" /> <path d="M8 2v3" /></symbol>
+<symbol id="calendar" viewBox="0 0 24 24"><path d="M8 2v3" /> <path d="M16 2v3" /> <rect x="3" y="3" width="18" height="18" rx="2" /> <path d="M3 9h18" /></symbol>
+<symbol id="list-checks" viewBox="0 0 24 24"><path d="M13 5h8" /> <path d="M13 12h8" /> <path d="M13 19h8" /> <path d="m3 17 2 2 4-4" /> <path d="m3 7 2 2 4-4" /></symbol>
+<symbol id="timer" viewBox="0 0 24 24"><line x1="10" x2="14" y1="2" y2="2" /> <line x1="12" x2="15" y1="14" y2="11" /> <circle cx="12" cy="14" r="8" /></symbol>
+<symbol id="notebook-pen" viewBox="0 0 24 24"><path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4" /> <path d="M2 6h4" /> <path d="M2 10h4" /> <path d="M2 14h4" /> <path d="M2 18h4" /> <path d="M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z" /></symbol>
+<symbol id="brain" viewBox="0 0 24 24"><path d="M12 18V5" /> <path d="M15 13a4.17 4.17 0 0 1-3-4 4.17 4.17 0 0 1-3 4" /> <path d="M17.707 6.294A3 3 0 1 0 12 5a3 3 0 1 0-5.707 1.294" /> <path d="M17.996 5.125a4 4 0 0 1 2.526 5.77" /> <path d="M18 18a4 4 0 0 0 2-7.465" /> <path d="M19.967 17.482a4 4 0 1 1-7.967.517 4 4 0 1 1-7.967-.517" /> <path d="M6 18a4 4 0 0 1-2-7.465" /> <path d="M6.004 5.125a4 4 0 0 0-2.526 5.77" /></symbol>
+<symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" /> <path d="M2 12h20" /></symbol>
+<symbol id="zap" viewBox="0 0 24 24"><path d="M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z" /></symbol>
+<symbol id="phone" viewBox="0 0 24 24"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" /></symbol>
+<symbol id="message-circle" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></symbol>
+<symbol id="mail" viewBox="0 0 24 24"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" /> <rect x="2" y="4" width="20" height="16" rx="2" /></symbol>
+<symbol id="battery-medium" viewBox="0 0 24 24"><path d="M10 14v-4" /> <path d="M22 14v-4" /> <path d="M6 14v-4" /> <rect x="2" y="6" width="16" height="12" rx="2" /></symbol>
+<symbol id="trash-2" viewBox="0 0 24 24"><path d="M3 6h18"/> <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/> <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/> <line x1="10" x2="10" y1="11" y2="17"/> <line x1="14" x2="14" y1="11" y2="17"/></symbol>
+<symbol id="file-text" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M10 9H8" /> <path d="M16 13H8" /> <path d="M16 17H8" /></symbol>
+<symbol id="square-pen" viewBox="0 0 24 24"><path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" /> <path d="M18.375 2.625a1 1 0 0 1 3 3l-9.013 9.014a2 2 0 0 1-.853.505l-2.873.84a.5.5 0 0 1-.62-.62l.84-2.873a2 2 0 0 1 .506-.852z" /></symbol>
+<symbol id="copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/> <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+<symbol id="audio-lines" viewBox="0 0 24 24"><path d="M2 10v3"/> <path d="M6 6v11"/> <path d="M10 3v18"/> <path d="M14 8v7"/> <path d="M18 5v13"/> <path d="M22 10v3"/></symbol>
+</svg>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top wrap">
+  <a class="home" href="/" aria-label="noni, home"><svg aria-hidden="true"><use href="#noni"/></svg></a>
+  <nav aria-label="Site"><a href="/support/">Support</a><a href="/privacy/">Privacy</a></nav>
 </header>
-
 <main id="main">
-  <section class="hero">
-    <h1><span class="n"><svg viewBox="0 0 642.589 248.85" aria-hidden="true"><use href="#noni"/></svg><i>noni</i>는</span> 스마트폰과 컴퓨터, 웨어러블을 만듭니다.</h1>
-    <p>AI와 소셜 네트워크 서비스도 합니다.</p>
-    <img src="assets/img/hero.webp" width="2000" height="880" alt="이어폰, 노트북, 스마트폰" fetchpriority="high">
-  </section>
-
-  <div class="tiles">
-    <section class="tile full" id="phone">
-      <h2><span class="n"><svg viewBox="0 0 642.589 248.85" aria-hidden="true"><use href="#noni"/></svg><i>noni</i></span> phone</h2>
-      <p>스마트폰</p>
-      <img src="assets/img/phone.webp" width="1300" height="1000" alt="스마트폰의 뒷면과 앞면" loading="lazy">
-    </section>
-    <section class="tile" id="book">
-      <h2><span class="n"><svg viewBox="0 0 642.589 248.85" aria-hidden="true"><use href="#noni"/></svg><i>noni</i></span> book</h2>
-      <p>노트북</p>
-      <img src="assets/img/book.webp" width="1300" height="900" alt="펼친 노트북" loading="lazy">
-    </section>
-    <section class="tile" id="buds">
-      <h2><span class="n"><svg viewBox="0 0 642.589 248.85" aria-hidden="true"><use href="#noni"/></svg><i>noni</i></span> buds</h2>
-      <p>무선 이어폰</p>
-      <img src="assets/img/buds.webp" width="1300" height="900" alt="무선 이어폰과 케이스" loading="lazy">
-    </section>
-    <section class="tile" id="ai">
-      <h2><span class="n"><svg viewBox="0 0 642.589 248.85" aria-hidden="true"><use href="#noni"/></svg><i>noni</i></span> 어시스턴트</h2>
-      <p>말로 시키는 AI</p>
-      <div class="demo" data-demo>
-        <div class="talk" aria-live="polite"><p class="me" data-q>내일 뭐 있어?</p><p class="it" data-a>10시에 회의, 저녁 7시에 약속이 있어요.</p></div>
-        <div class="chips" role="group" aria-label="질문 고르기">
-          <button type="button" aria-pressed="true" data-reply="10시에 회의, 저녁 7시에 약속이 있어요.">내일 뭐 있어?</button><button type="button" aria-pressed="false" data-reply="10분 맞췄어요.">10분 타이머</button><button type="button" aria-pressed="false" data-reply="적어 뒀어요.">우유 사야 하는 거 적어 줘</button>
+<section class="hero wrap">
+  <div class="intro">
+    <h1>An assistant that stays on your iPhone</h1>
+    <p class="lead">Ask for an event, a timer, a message or a piece of code, and noni does it. The AI model runs on the phone itself, so your conversations are not sent to an AI service.</p>
+    <p class="status">noni 2.0 is coming to the App Store</p>
+  </div>
+  <div class="try">
+    <div class="demo" id="demo">
+      <div class="demo-bar"><svg class="mark" aria-hidden="true"><use href="#noni"/></svg><button type="button" class="again" aria-label="Start the example over" hidden><svg class="ic" aria-hidden="true"><use href="#square-pen"/></svg></button></div>
+      <div class="log" tabindex="0" role="group" aria-label="Example conversation">
+        <p class="me">Add lunch with Minji tomorrow at noon</p>
+        <div class="did"><span class="disc"><svg class="ic" aria-hidden="true"><use href="#calendar-plus"/></svg></span><p><b>Event added</b><span>Tomorrow at 12:00 PM · Lunch with Minji</span></p></div>
+        <p class="it">Lunch with Minji is on your calendar for tomorrow at noon.</p>
+      </div>
+      <div class="picks" role="group" aria-label="Examples to try" hidden>
+        <button type="button" data-play="lunch">Add a lunch</button><button type="button" data-play="code">Write code</button><button type="button" data-play="open">Open a site</button><button type="button" data-play="peanuts">Remember this</button>
+      </div>
+      <div class="sheet" role="dialog" aria-labelledby="sheet-title" hidden>
+        <div class="sheet-card">
+          <span class="disc strong"><svg class="ic" aria-hidden="true"><use href="#zap"/></svg></span>
+          <p class="sheet-title" id="sheet-title">Open this address?</p>
+          <p class="sheet-note">https://noni.farm</p>
+          <button type="button" class="go">Go ahead</button>
+          <button type="button" class="cancel">Cancel</button>
         </div>
       </div>
-    </section>
-    <section class="tile" id="na">
-      <h2><img src="assets/na-black-logo.svg" alt="na" width="84" height="40"></h2>
-      <p>글, 사진, 음성을 올리는 소셜 앱</p>
-      <img src="assets/img/na.webp" width="1000" height="1000" alt="스마트폰에 띄운 na 화면" loading="lazy">
-    </section>
+      <p class="live" aria-live="polite"></p>
+    </div>
+    <p class="demo-note">An example with written answers. In the app they come from the model on your iPhone.</p>
   </div>
+</section>
 
-  <section class="company" id="company">
-    <h2>모두 개발 중입니다.</h2>
-    <p><span class="n"><svg viewBox="0 0 642.589 248.85" aria-hidden="true"><use href="#noni"/></svg><i>noni</i>는</span> 하드웨어와 소프트웨어를 직접 만듭니다. 제품이 준비되면 이 사이트에 올리겠습니다.</p>
-  </section>
+<section class="turn wrap">
+  <h2 class="ask"><span>What can you do?</span></h2>
+  <p class="say">Things on your phone, from one sentence. How far I go on my own depends on what you ask.</p>
+  <div class="reach">
+    <div><h3>I do it, you can undo it</h3><ul><li><svg class="ic" aria-hidden="true"><use href="#calendar-plus"/></svg><span>Add lunch with Minji tomorrow at noon</span></li><li><svg class="ic" aria-hidden="true"><use href="#list-checks"/></svg><span>Remind me to call mom at 3pm tomorrow</span></li><li><svg class="ic" aria-hidden="true"><use href="#timer"/></svg><span>Set a 5 minute timer</span></li><li><svg class="ic" aria-hidden="true"><use href="#notebook-pen"/></svg><span>Make a note to buy milk</span></li></ul></div>
+    <div><h3>I ask you first</h3><ul><li><svg class="ic" aria-hidden="true"><use href="#trash-2"/></svg><span>Delete the lunch tomorrow</span></li><li><svg class="ic" aria-hidden="true"><use href="#globe"/></svg><span>Open noni.farm</span></li><li><svg class="ic" aria-hidden="true"><use href="#zap"/></svg><span>Run my Good Night shortcut</span></li><li><svg class="ic" aria-hidden="true"><use href="#brain"/></svg><span>Forget that I’m allergic to peanuts</span></li></ul></div>
+    <div><h3>You press the last button</h3><ul><li><svg class="ic" aria-hidden="true"><use href="#message-circle"/></svg><span>Text Sam that I’m 10 minutes late</span></li><li><svg class="ic" aria-hidden="true"><use href="#mail"/></svg><span>Write Dana an email about Friday</span></li><li><svg class="ic" aria-hidden="true"><use href="#phone"/></svg><span>Call mom</span></li></ul></div>
+    <div><h3>I just answer</h3><ul><li><svg class="ic" aria-hidden="true"><use href="#calendar"/></svg><span>What’s on my calendar tomorrow?</span></li><li><svg class="ic" aria-hidden="true"><use href="#battery-medium"/></svg><span>How much battery is left?</span></li><li><svg class="ic" aria-hidden="true"><use href="#file-text"/></svg><span>Write a function that sorts a list</span></li></ul></div>
+  </div>
+  <p class="more">Every group of tools has a switch in Settings, and iOS asks for your permission the first time I need one.</p>
+</section>
+
+<section class="turn wrap">
+  <h2 class="ask"><span>Where does what I say go?</span></h2>
+  <p class="say">Nowhere on its own. The model that answers you is a file on your iPhone.</p>
+  <div class="border">
+    <div class="inside">
+      <h3>Stays on your iPhone</h3>
+      <ul><li>Your conversations</li><li>What I remember about you</li><li>Your notes</li><li>The AI model</li></ul>
+      <p>Conversations, memory and notes are encrypted while the iPhone is locked, if you use a passcode. If you back up to iCloud, they are in your backup.</p>
+    </div>
+    <div class="outside">
+      <h3>Goes out only when you do this</h3>
+      <dl>
+        <div><dt>You download a model</dt><dd>Hugging Face sees which one you ask for, and your IP address.</dd></div>
+        <div><dt>You turn on places</dt><dd>Your search words and your location go to Apple Maps. This is off at first.</dd></div>
+        <div><dt>You open a link or a shortcut</dt><dd>I show you the whole address and wait for your answer.</dd></div>
+        <div><dt>You share or report an answer</dt><dd>You see everything that is in it, and you send it yourself.</dd></div>
+      </dl>
+    </div>
+  </div>
+  <p class="more">There is no account, there are no ads, and there is no analytics software in the app. <a href="/privacy/">Read the privacy policy</a></p>
+</section>
+
+<section class="turn wrap">
+  <h2 class="ask"><span>Which model are you?</span></h2>
+  <p class="say">The one you choose. I suggest two, and you can change or delete them whenever you like.</p>
+  <table class="models">
+    <thead><tr><td></td><th scope="col">Qwen3.5 4B</th><th scope="col">Qwen3.5 2B</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Download</th><td><b>2.7</b> GB</td><td><b>1.3</b> GB</td></tr>
+      <tr><th scope="row">Right in our test</th><td><b>35</b> of 36</td><td><b>28</b> of 36</td></tr>
+      <tr><th scope="row">Made for</th><td>iPhones with 8 GB of memory</td><td>iPhones with less memory</td></tr>
+    </tbody>
+  </table>
+  <p class="more">You can also bring your own: a chat model in the GGUF format, by its Hugging Face address or from the Files app. Models that Hugging Face marks as not for all audiences are refused.</p>
+  <p class="fine">The test: 36 requests in English, Korean and Japanese with all of noni’s tools, one run for each model, on a Mac with the same model files, December 2026. Qwen3.5 is an open model by the Qwen team, under the Apache 2.0 licence.</p>
+</section>
+
+<section class="turn wrap">
+  <h2 class="ask"><span>Can you be wrong?</span></h2>
+  <p class="say">Yes. Check what matters.</p>
+  <p class="more">A model that fits on a phone knows less than a large one on a server, and it can get a date or a fact wrong. I cannot browse the web. For health, law or money, ask a professional. If an answer is wrong or harmful, hold it and tap Report.</p>
+</section>
+
+<section class="turn wrap">
+  <h2 class="ask"><span>How do I start?</span></h2>
+  <ol class="steps">
+    <li><h3>Get noni</h3><p>For iPhones with iOS 26 or later. There is nothing to sign up for.</p></li>
+    <li><h3>Choose a model</h3><p>Download it once over Wi-Fi. Keep 1.8 GB free for the smaller one, 3.2 GB for the larger.</p></li>
+    <li><h3>Ask</h3><p>From then on the answers need no connection.</p></li>
+  </ol>
+  <p class="status big">noni 2.0 is coming to the App Store</p>
+</section>
 </main>
-
-<footer>
-  <div class="foot">
-    <p>제품 이미지는 3D로 만든 것이며 실제 제품과 다를 수 있습니다. 어시스턴트의 대화는 예시입니다.</p>
-    <div class="last"><span>© 2026 <span class="n"><svg viewBox="0 0 642.589 248.85" aria-hidden="true"><use href="#noni"/></svg><i>noni</i></span></span>
-    <nav aria-label="언어"><a href="index.html" lang="ko" aria-current="true">한국어</a><a href="en/index.html" lang="en">English</a><a href="ja/index.html" lang="ja">日本語</a><a href="zh/index.html" lang="zh-Hans">简体中文</a></nav></div>
-  </div>
+<footer class="foot wrap">
+  <svg aria-hidden="true"><use href="#noni"/></svg>
+  <nav aria-label="Footer"><a href="/support/">Support</a><a href="/privacy/">Privacy</a></nav>
+  <p>© 2026 Soeul Choi. iPhone, Apple Maps and iCloud are trademarks of Apple Inc.</p>
 </footer>
 </body>
 </html>
