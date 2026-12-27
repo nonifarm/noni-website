@@ -17,7 +17,8 @@ Browsers keep files for ten minutes. So that an old `site.css` never meets a new
 
 The site sets no cookies, has no analytics and loads nothing from other hosts. The privacy policy says so, and the Content-Security-Policy in every page holds it to that.
 
-## When noni 2.0 is in the App Store
+## Since noni 2.0 is in the App Store (2026-12-27)
 
-1. In `index.html`, delete the line under the App Store badge ("This page shows version 2.0 …").
-2. If wanted, in its `<head>`: `<meta name="apple-itunes-app" content="app-id=6788587285">`, Safari's own banner on an iPhone.
+The line under the App Store badge that said the store still had 1.4 is gone. The page shows what is in the store: a feature of a later version goes onto it when that version is out, not before.
+
+If wanted, in the `<head>` of `index.html`: `<meta name="apple-itunes-app" content="app-id=6788587285">`, Safari's own banner on an iPhone.
