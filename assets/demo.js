@@ -13,6 +13,10 @@
     return day.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" });
   };
 
+  // Under an answer, as in the app: when it was written and by which model. The time is the one
+  // on the phone's clock above it.
+  const signature = () => make("p", "sig", new Date().toLocaleDateString("en-US", { month: "short", day: "numeric" }) + " at 9:41 AM · Qwen3.5 4B");
+
   const greeting = [
     "func greet(_ name: String) -> String {",
     "    return \"Hello, \\(name)!\"",
@@ -168,6 +172,7 @@
         if (!allowed) {
           busy.remove();
           await write(example.no);
+          add(signature());
           live.textContent = example.no;
           return;
         }
@@ -182,10 +187,12 @@
         add(didRow(did));
         await wait(420);
         await write(example.say);
+        add(signature());
         live.textContent = did[1] + ". " + example.say;
       } else {
         await write(example.say);
         if (example.code) add(codeRow(example.code));
+        add(signature());
         live.textContent = example.say;
       }
     } catch (error) {
@@ -214,8 +221,12 @@
     play("lunch");
   });
 
-  // Once, when it comes into view: what is on the page without scripts is played out.
-  if (still.matches) return;
+  // Once, when it comes into view: what is on the page without scripts is played out. Where
+  // nothing moves it stays, with the line under its answer.
+  if (still.matches) {
+    log.append(signature());
+    return;
+  }
   clear();
   const seen = new IntersectionObserver((entries) => {
     if (!entries.some((entry) => entry.isIntersecting)) return;

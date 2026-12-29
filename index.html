@@ -19,8 +19,8 @@
 <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/icon-180.png">
 <link rel="preload" href="/assets/elms-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=a283f0b1">
-<script src="/assets/demo.js?v=5762f211" defer></script>
+<link rel="stylesheet" href="/assets/site.css?v=02c98dd6">
+<script src="/assets/demo.js?v=be24ca47" defer></script>
 </head>
 <body>
 <svg class="sprite" aria-hidden="true">
@@ -46,6 +46,8 @@
 <symbol id="copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/> <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></symbol>
 <symbol id="check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
 <symbol id="audio-lines" viewBox="0 0 24 24"><path d="M2 10v3"/> <path d="M6 6v11"/> <path d="M10 3v18"/> <path d="M14 8v7"/> <path d="M18 5v13"/> <path d="M22 10v3"/></symbol>
+<symbol id="image" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/> <circle cx="9" cy="9" r="2"/> <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></symbol>
+<symbol id="chevrons-up-down" viewBox="0 0 24 24"><path d="m7 15 5 5 5-5"/> <path d="m7 9 5-5 5 5"/></symbol>
 </svg>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top wrap">
@@ -68,7 +70,7 @@
         <div class="did"><span class="disc"><svg class="ic" aria-hidden="true"><use href="#calendar-plus"/></svg></span><p><b>Event added</b><span>Tomorrow at 12:00 PM · Lunch with Minji</span></p></div>
         <p class="it">Lunch with Minji is on your calendar for tomorrow at noon.</p>
       </div>
-      <div class="field" aria-hidden="true"><span class="typed"></span><span class="send"><svg class="ic" aria-hidden="true"><use href="#arrow-up"/></svg></span></div>
+      <div class="field" aria-hidden="true"><span class="typed"></span><span class="field-row"><span class="pic"><svg class="ic" aria-hidden="true"><use href="#image"/></svg></span><span class="model">Qwen3.5 4B<svg class="ic" aria-hidden="true"><use href="#chevrons-up-down"/></svg></span><span class="send"><svg class="ic" aria-hidden="true"><use href="#arrow-up"/></svg></span></span></div>
       <div class="sheet" role="dialog" aria-labelledby="sheet-title" hidden>
         <div class="sheet-card">
           <span class="disc strong"><svg class="ic" aria-hidden="true"><use href="#zap"/></svg></span>
@@ -96,9 +98,9 @@
     <div><h3>I do it, you can undo it</h3><ul><li><svg class="ic" aria-hidden="true"><use href="#calendar-plus"/></svg><span>Add lunch with Minji tomorrow at noon</span></li><li><svg class="ic" aria-hidden="true"><use href="#list-checks"/></svg><span>Remind me to call mom at 3pm tomorrow</span></li><li><svg class="ic" aria-hidden="true"><use href="#timer"/></svg><span>Set a 5 minute timer</span></li><li><svg class="ic" aria-hidden="true"><use href="#notebook-pen"/></svg><span>Make a note to buy milk</span></li></ul></div>
     <div><h3>I ask you first</h3><ul><li><svg class="ic" aria-hidden="true"><use href="#trash-2"/></svg><span>Delete the lunch tomorrow</span></li><li><svg class="ic" aria-hidden="true"><use href="#globe"/></svg><span>Open noni.farm</span></li><li><svg class="ic" aria-hidden="true"><use href="#zap"/></svg><span>Run my Good Night shortcut</span></li><li><svg class="ic" aria-hidden="true"><use href="#brain"/></svg><span>Forget that I’m allergic to peanuts</span></li></ul></div>
     <div><h3>You press the last button</h3><ul><li><svg class="ic" aria-hidden="true"><use href="#message-circle"/></svg><span>Text Sam that I’m 10 minutes late</span></li><li><svg class="ic" aria-hidden="true"><use href="#mail"/></svg><span>Write Dana an email about Friday</span></li><li><svg class="ic" aria-hidden="true"><use href="#phone"/></svg><span>Call mom</span></li></ul></div>
-    <div><h3>I just answer</h3><ul><li><svg class="ic" aria-hidden="true"><use href="#calendar"/></svg><span>What’s on my calendar tomorrow?</span></li><li><svg class="ic" aria-hidden="true"><use href="#battery-medium"/></svg><span>How much battery is left?</span></li><li><svg class="ic" aria-hidden="true"><use href="#file-text"/></svg><span>Write a function that sorts a list</span></li></ul></div>
+    <div><h3>I just answer</h3><ul><li><svg class="ic" aria-hidden="true"><use href="#calendar"/></svg><span>What’s on my calendar tomorrow?</span></li><li><svg class="ic" aria-hidden="true"><use href="#battery-medium"/></svg><span>How much battery is left?</span></li><li><svg class="ic" aria-hidden="true"><use href="#file-text"/></svg><span>Write a function that sorts a list</span></li><li><svg class="ic" aria-hidden="true"><use href="#image"/></svg><span>What is in this picture?</span></li></ul></div>
   </div>
-  <p class="more">Every group of tools has a switch in Settings, and iOS asks for your permission the first time I need one.</p>
+  <p class="more">Every group of tools has a switch in Settings, and iOS asks for your permission the first time I need one. Places and Wikipedia use the internet, so they are off until you turn them on.</p>
 </section>
 
 <section class="turn wrap">
@@ -107,7 +109,7 @@
   <div class="border">
     <div class="inside">
       <h3>Stays on your iPhone</h3>
-      <ul><li>Your conversations</li><li>What I remember about you</li><li>Your notes</li><li>The AI model</li></ul>
+      <ul><li>Your conversations</li><li>The pictures you give me</li><li>What I remember about you</li><li>Your notes</li><li>The AI model</li></ul>
       <p>Conversations, memory and notes are encrypted while the iPhone is locked, if you use a passcode. If you back up to iCloud, they are in your backup.</p>
     </div>
     <div class="outside">
@@ -115,6 +117,7 @@
       <dl>
         <div><dt>You download a model</dt><dd>Hugging Face sees which one you ask for, and your IP address.</dd></div>
         <div><dt>You turn on places</dt><dd>Your search words and your location go to Apple Maps. This is off at first.</dd></div>
+        <div><dt>You turn on Wikipedia</dt><dd>The words I look up go to Wikipedia, which also sees your IP address. The rest of the conversation is not sent. This is off at first.</dd></div>
         <div><dt>You open a link or a shortcut</dt><dd>I show you the whole address and wait for your answer.</dd></div>
         <div><dt>You share or report an answer</dt><dd>You see everything that is in it, and you send it yourself.</dd></div>
       </dl>
@@ -125,30 +128,32 @@
 
 <section class="turn wrap">
   <h2 class="ask"><span>Which model are you?</span></h2>
-  <p class="say">The one you choose. I suggest two, and you can change or delete them whenever you like.</p>
+  <p class="say">The one you choose. I suggest three, and you can change or delete them whenever you like.</p>
   <table class="models">
-    <thead><tr><td></td><th scope="col">Qwen3.5 4B</th><th scope="col">Qwen3.5 2B</th></tr></thead>
+    <thead><tr><td></td><th scope="col">Qwen3.5 4B</th><th scope="col">Qwen3.5 2B</th><th scope="col">Qwen3.5 35B A3B</th></tr></thead>
     <tbody>
-      <tr><th scope="row">Download</th><td><b>2.7</b> GB</td><td><b>1.3</b> GB</td></tr>
-      <tr><th scope="row">Right in our test</th><td><b>35</b> of 36</td><td><b>28</b> of 36</td></tr>
-      <tr><th scope="row">Made for</th><td>iPhones with 8 GB of memory</td><td>iPhones with less memory</td></tr>
+      <tr><th scope="row">Download</th><td><b>2.7</b> GB</td><td><b>1.3</b> GB</td><td><b>22</b> GB</td></tr>
+      <tr><th scope="row">Right in our test</th><td><b>35</b> of 36</td><td><b>28</b> of 36</td><td><b>34</b> of 36</td></tr>
+      <tr><th scope="row">Made for</th><td>iPhones with 8 GB of memory</td><td>iPhones with less memory</td><td>iPhones with 8 GB of memory, when the answer can wait</td></tr>
     </tbody>
   </table>
-  <p class="more">You can also bring your own: a chat model in the GGUF format, by its Hugging Face address or from the Files app. Models that Hugging Face marks as not for all audiences are refused.</p>
+  <p class="more">Qwen3.5 35B A3B is larger than the iPhone’s memory, so I read it from storage as I answer. It is far more capable, but slow: a few seconds before each answer, then a few words a second. The first time it is loaded, getting ready can take a minute or two.</p>
+  <p class="more">Each of the three can read pictures, with one more file of 0.7 to 0.9 GB that you download once. Coding, writing, translation, and math and logic can each go to another model on your iPhone.</p>
+  <p class="more">You can also bring your own: a chat model in the GGUF format, by its Hugging Face address or from the Files app. Models that Hugging Face marks as not for all audiences are refused. I do not open a model that cannot fit in your iPhone’s memory, and I do not download one when I can see that beforehand. Only a model made of many experts (MoE) can be larger than the memory, and I say so before the download.</p>
   <p class="fine">The test: 36 requests in English, Korean and Japanese with all of noni’s tools, one run for each model, on a Mac with the same model files, December 2026. Qwen3.5 is an open model by the Qwen team, under the Apache 2.0 licence.</p>
 </section>
 
 <section class="turn wrap">
   <h2 class="ask"><span>Can you be wrong?</span></h2>
   <p class="say">Yes. Check what matters.</p>
-  <p class="more">A model that fits on a phone knows less than a large one on a server, and it can get a date or a fact wrong. I cannot browse the web. For health, law or money, ask a professional. If an answer is wrong or harmful, hold it and tap Report.</p>
+  <p class="more">A model that fits on a phone knows less than a large one on a server, and it can get a date or a fact wrong. I cannot browse the web. I can look things up in Wikipedia if you turn that on. For health, law or money, ask a professional. If an answer is wrong or harmful, hold it and tap Report.</p>
 </section>
 
 <section class="turn wrap">
   <h2 class="ask"><span>How do I start?</span></h2>
   <ol class="steps">
     <li><h3>Get noni</h3><p>It is free, <a href="https://apps.apple.com/us/app/noni-ai-assistant/id6788587285">in the App Store</a>, for iPhones with iOS 26 or later. There is nothing to sign up for.</p></li>
-    <li><h3>Choose a model</h3><p>Download it once over Wi-Fi. Keep 1.8 GB free for the smaller one, 3.2 GB for the larger.</p></li>
+    <li><h3>Choose a model</h3><p>Download it once over Wi-Fi. Keep 1.8 GB free for the smallest, 3.2 GB for the middle one and 22.5 GB for the largest.</p></li>
     <li><h3>Ask</h3><p>From then on the answers need no connection.</p></li>
   </ol>
 </section>

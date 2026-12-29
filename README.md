@@ -21,4 +21,6 @@ The site sets no cookies, has no analytics and loads nothing from other hosts. T
 
 The line under the App Store badge that said the store still had 1.4 is gone. The page shows what is in the store: a feature of a later version goes onto it when that version is out, not before.
 
+Once the owner chose otherwise: on 2026-12-29 the pages were brought up to version 2.2 (pictures, Wikipedia, the 22 GB model, the model button, notifications, what cannot run is not downloaded) on the day 2.2 was uploaded for review, so that the privacy policy already said what the build under review does. Until 2.2 is out, the site is ahead of the store.
+
 If wanted, in the `<head>` of `index.html`: `<meta name="apple-itunes-app" content="app-id=6788587285">`, Safari's own banner on an iPhone.
