@@ -259,6 +259,16 @@ h1 {
 .models b { font: 500 clamp(2.5rem, 6vw, 4.75rem)/1 var(--display); letter-spacing: -.04em; margin-right: .03em; }
 .models tr :first-child { width: 22%; }
 
+/* What comes with the next version stands on a surface of its own, with its label, so that nobody takes
+   it for what is in the App Store. */
+.next { margin-top: clamp(44px, 5vw, 72px); padding: clamp(28px, 4.4vw, 60px); border-radius: calc(44px * var(--smooth)); background: var(--surface); }
+.next .label { font-weight: 600; }
+.next .reach { gap: clamp(36px, 4.4vw, 60px) clamp(32px, 6vw, 88px); margin-top: clamp(28px, 3.4vw, 44px); }
+.next .reach h3 { font-size: 1.25rem; letter-spacing: -.01em; }
+.next .reach ul { margin-top: 16px; gap: 12px; }
+.next .reach li { font-size: inherit; }
+.next .fine { margin-top: clamp(36px, 4.4vw, 60px); }
+
 /* Starting */
 .steps { counter-reset: step; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(32px, 5vw, 72px); margin-top: clamp(48px, 6vw, 84px); }
 .steps li { counter-increment: step; }
@@ -301,7 +311,7 @@ h1 {
 }
 @media (max-width: 35em) {
   body { font-size: 1rem; }
-  .inside { border-radius: calc(36px * var(--smooth)); }
+  .inside, .next { border-radius: calc(36px * var(--smooth)); }
   /* The name of a row stands above its three values. */
   .models thead td { display: none; }
   .models, .models thead, .models tbody { display: block; }
@@ -339,7 +349,7 @@ h1 {
    Chrome 139. The others draw the circle. Capsules and circles stay what they are. */
 @supports (corner-shape: superellipse(1.48)) {
   :root { --smooth: 1.31; }
-  .screen, .log, .block, .field, .sheet-card, .inside, .me.two, .did.two { corner-shape: superellipse(1.48); }
+  .screen, .log, .block, .field, .sheet-card, .inside, .next, .me.two, .did.two { corner-shape: superellipse(1.48); }
   .me.two { border-radius: calc(22 * var(--u) * var(--smooth)); }
   .did.two { border-radius: calc(26 * var(--u) * var(--smooth)); }
   @media (max-width: 25.8em) { .ask .long { corner-shape: superellipse(1.48); border-radius: calc(1.08em * var(--smooth)); } }
@@ -352,7 +362,7 @@ h1 {
 }
 /* Where the browser chooses the colours, a black shape is only seen by its outline. */
 @media (forced-colors: active) {
-  .ask span, .inside, .me, .did, .field, .block, .sheet-card, .picks button, .skip { border: 1px solid; }
+  .ask span, .inside, .next, .me, .did, .field, .block, .sheet-card, .picks button, .skip { border: 1px solid; }
 }
 
 @media print {
@@ -364,7 +374,7 @@ h1 {
   .turn, .foot { margin-top: 32pt; }
   .ask { justify-content: flex-start; font-size: 20pt; }
   .ask span { padding: 0; background: none; }
-  .inside { padding: 0; background: none; }
+  .inside, .next { padding: 0; background: none; }
   h1, h2, h3, .say { break-after: avoid; }
   h1, .doc h1 { font-size: 30pt; }
   .say { font-size: 15pt; margin-top: 12pt; }
