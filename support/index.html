@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="format-detection" content="telephone=no, date=no, address=no, email=no">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Support for noni</title>
 <meta name="description" content="How to reach us, what noni needs, and answers to common questions.">
@@ -13,13 +14,17 @@
 <meta property="og:description" content="How to reach us, what noni needs, and answers to common questions.">
 <meta property="og:url" content="https://noni.farm/support/">
 <meta property="og:image" content="https://noni.farm/assets/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Where does what I say go? It stays on your iPhone.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/icon-180.png">
 <link rel="preload" href="/assets/elms-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=02c98dd6">
+<link rel="stylesheet" href="/assets/site.css?v=205e3c28">
 </head>
 <body>
 <svg class="sprite" aria-hidden="true">
@@ -31,7 +36,7 @@
   <a class="home" href="/" aria-label="noni, home"><svg aria-hidden="true"><use href="#noni"/></svg></a>
   <nav aria-label="Site"><a href="/support/" aria-current="page">Support</a><a href="/privacy/">Privacy</a></nav>
 </header>
-<main id="main">
+<main id="main" tabindex="-1">
 <article class="doc wrap">
 <h1>Support</h1>
 <p>noni is an AI assistant that runs on your iPhone.</p>
@@ -41,17 +46,17 @@
 <p>To report a wrong or harmful answer, hold the answer in noni, tap <strong>Report</strong> and choose a reason. You see the mail before you send it.</p>
 <h2>What noni needs</h2>
 <ul>
-<li>An iPhone with iOS 26 or later.</li>
-<li>Free space: about 1.8 GB for the smallest suggested model, about 3.2 GB for the middle one and about 22.5 GB for the largest. Reading pictures takes one more file of 0.7 to 0.9 GB.</li>
+<li>An iPhone with iOS&nbsp;26 or later.</li>
+<li>Free space: about 1.8&nbsp;GB for the smallest suggested model, about 3.2&nbsp;GB for the middle one and about 22.5&nbsp;GB for the largest. Reading pictures takes one more file of 0.7 to 0.9&nbsp;GB.</li>
 <li>Wi-Fi for the download. Cellular data is used only if you turn on <strong>Use cellular data</strong>.</li>
-<li>Memory. Qwen3.5 4B and Qwen3.5 35B A3B are meant for iPhones with 8 GB of memory. An iPhone with little memory may not be able to run a model at all. noni tells you before the download.</li>
+<li>Memory. Qwen3.5&nbsp;4B and Qwen3.5&nbsp;35B&nbsp;A3B are meant for iPhones with 8&nbsp;GB of memory. An iPhone with little memory may not be able to run a model at all. noni tells you before the download.</li>
 </ul>
 <h2>Questions</h2>
 <h3>How do I start?</h3>
 <p>Open noni and tap <strong>Get started</strong>. Choose a model and tap <strong>Download</strong>. When it has arrived, noni opens it and you can write.</p>
 <h3>Which model should I choose?</h3>
-<p>noni marks one of its suggestions with <strong>Good for this iPhone</strong>. Qwen3.5 4B gets dates and details right more often. Qwen3.5 2B is smaller and faster and makes more mistakes.</p>
-<p>Qwen3.5 35B A3B is 22 GB and meant for iPhones with 8 GB of memory. It is far more capable, but slow: it is larger than the iPhone’s memory, so noni reads it from storage as it answers. Expect a few seconds before each answer, and a few words a second. The first time it is loaded, getting ready can take a minute or two.</p>
+<p>noni marks one of its suggestions with <strong>Good for this iPhone</strong>. Qwen3.5&nbsp;4B gets dates and details right more often. Qwen3.5&nbsp;2B is smaller and faster and makes more mistakes.</p>
+<p>Qwen3.5&nbsp;35B&nbsp;A3B is 22&nbsp;GB and meant for iPhones with 8&nbsp;GB of memory. It is far more capable, but slow: it is larger than the iPhone’s memory, so noni reads it from storage as it answers. Expect a few seconds before each answer, and a few words a second. The first time it is loaded, getting ready can take a minute or two.</p>
 <h3>Can I use another model?</h3>
 <p>Yes, if it is a GGUF file that is made for conversation. Paste its Hugging Face address, or add a file from the Files app. noni refuses models that Hugging Face marks as not for all audiences. Other people made these models. They can be better or worse with noni’s tools, and they can answer in ways you do not like. Each has its own licence.</p>
 <p>noni does not open a model that cannot fit in your iPhone’s memory, and does not download one when it can see that beforehand. Only a model made of many experts (MoE) can be larger than the memory: noni reads it from storage, slowly, and says so before the download.</p>
@@ -60,7 +65,7 @@
 <h3>Can different models do different work?</h3>
 <p>Yes. In Settings › <strong>Models for tasks</strong>, give coding, writing, translation, or math and logic to another model that is on your iPhone. When you ask for that kind of work, noni hands the request over and that model writes the answer. Switching takes a few seconds: only one model is in memory at a time.</p>
 <h3>Can noni look at pictures?</h3>
-<p>Yes. Tap the picture button in the text box, choose a picture and send it with your message. noni says what is in it, and reads text in it. Each model noni suggests needs one more file for this, 0.7 to 0.9 GB, which is downloaded once: noni asks you when you tap the picture button, or you tap <strong>Add picture reading</strong> in the list of models.</p>
+<p>Yes. Tap the picture button in the text box, choose a picture and send it with your message. noni says what is in it, and reads text in it. Each model noni suggests needs one more file for this, 0.7 to 0.9&nbsp;GB, which is downloaded once: noni asks you when you tap the picture button, or you tap <strong>Add picture reading</strong> in the list of models.</p>
 <p>The picture is copied into noni, looked at by the model on your iPhone and sent nowhere. You choose it in iOS’s own photo picker, so noni has no access to your photo library.</p>
 <h3>The download stopped</h3>
 <p>Open the list of models and tap <strong>Continue the download</strong>. If it says “Waiting for a connection”, connect to Wi-Fi or turn on <strong>Use cellular data</strong>.</p>
@@ -73,7 +78,7 @@
 <h3>noni gave a wrong answer</h3>
 <p>That happens. noni is an AI, and a model that fits on a phone makes more mistakes than a large one. Check what matters. For health, law or money, ask a professional. In an emergency, call your local emergency number.</p>
 <h3>It is slow</h3>
-<p>The first answer after a new model takes longest. If <strong>Think before answering</strong> is on in Settings, every answer takes several times longer. Qwen3.5 35B A3B is always slow: a few seconds before each answer, and a few words a second.</p>
+<p>The first answer after a new model takes longest. If <strong>Think before answering</strong> is on in Settings, every answer takes several times longer. Qwen3.5&nbsp;35B&nbsp;A3B is always slow: a few seconds before each answer, and a few words a second.</p>
 <h3>noni stopped in the middle of an answer</h3>
 <p>noni can only write while it is on the screen. If you leave noni or turn the screen off, the answer waits, and noni tells you with a notification, <strong>Answer paused</strong>, if you allow notifications. Open noni and the answer goes on.</p>
 <p>noni also stops writing if the iPhone gets too hot. Let it cool down, then ask again.</p>
@@ -90,7 +95,7 @@
 <h3>Where are the models?</h3>
 <p>In the Files app: On My iPhone › noni › Models.</p>
 <h3>I used noni before version 2.0</h3>
-<p>Version 2.0 is a new app under the same name. It needs iOS 26 and a model that you download. If an earlier version left AI model files on your iPhone, noni shows them where you choose a model.</p>
+<p>Version 2.0 is a new app under the same name. It needs iOS&nbsp;26 and a model that you download. If an earlier version left AI model files on your iPhone, noni shows them where you choose a model.</p>
 </article>
 </main>
 <footer class="foot wrap">

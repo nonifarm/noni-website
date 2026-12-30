@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="format-detection" content="telephone=no, date=no, address=no, email=no">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
 <title>noni: an AI assistant that stays on your iPhone</title>
 <meta name="description" content="Ask noni for an event, a timer, a message or a piece of code. The AI model runs on your iPhone, with no account.">
@@ -13,14 +14,18 @@
 <meta property="og:description" content="Ask noni for an event, a timer, a message or a piece of code. The AI model runs on your iPhone, with no account.">
 <meta property="og:url" content="https://noni.farm/">
 <meta property="og:image" content="https://noni.farm/assets/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Where does what I say go? It stays on your iPhone.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/icon-180.png">
 <link rel="preload" href="/assets/elms-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=02c98dd6">
-<script src="/assets/demo.js?v=be24ca47" defer></script>
+<link rel="stylesheet" href="/assets/site.css?v=205e3c28">
+<script src="/assets/demo.js?v=004d383d" defer></script>
 </head>
 <body>
 <svg class="sprite" aria-hidden="true">
@@ -54,7 +59,7 @@
   <a class="home" href="/" aria-label="noni, home"><svg aria-hidden="true"><use href="#noni"/></svg></a>
   <nav aria-label="Site"><a href="/support/">Support</a><a href="/privacy/">Privacy</a></nav>
 </header>
-<main id="main">
+<main id="main" tabindex="-1">
 <section class="hero wrap">
   <div class="intro">
     <h1>An assistant that stays on your iPhone</h1>
@@ -66,15 +71,16 @@
       <div class="phone-top" aria-hidden="true"><span>9:41</span><i></i><svg viewBox="0 0 78 14"><path d="M1.5 9.5v3M6.5 7v5.5M11.5 4.5v8M16.5 1.5v11"/><path d="M27 5.2a11.4 11.4 0 0 1 15 0M29.9 8.6a7 7 0 0 1 9.2 0M33.2 11.8a2.4 2.4 0 0 1 2.6 0"/><rect x="51" y="1" width="23" height="12" rx="3.6"/><rect class="full" x="53.4" y="3.4" width="18.2" height="7.2" rx="1.6"/><path d="M76.6 5.6v2.8"/></svg></div>
       <div class="demo-bar"><span class="deco" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="#history"/></svg></span><svg class="mark" aria-hidden="true"><use href="#noni"/></svg><span class="deco" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="#settings"/></svg></span><button type="button" class="again" aria-label="Start the example over" disabled><svg class="ic" aria-hidden="true"><use href="#square-pen"/></svg></button></div>
       <div class="log" tabindex="0" role="group" aria-label="Example conversation">
-        <p class="me">Add lunch with Minji tomorrow at noon</p>
-        <div class="did"><span class="disc"><svg class="ic" aria-hidden="true"><use href="#calendar-plus"/></svg></span><p><b>Event added</b><span>Tomorrow at 12:00 PM · Lunch with Minji</span></p></div>
+        <p class="me two">Add lunch with Minji tomorrow <br>at noon</p>
+        <div class="did"><span class="disc"><svg class="ic" aria-hidden="true"><use href="#calendar-plus"/></svg></span><p><b>Event added</b><span>Tomorrow at 12:00&nbsp;PM · Lunch with Minji</span></p></div>
         <p class="it">Lunch with Minji is on your calendar for tomorrow at noon.</p>
       </div>
-      <div class="field" aria-hidden="true"><span class="typed"></span><span class="field-row"><span class="pic"><svg class="ic" aria-hidden="true"><use href="#image"/></svg></span><span class="model">Qwen3.5 4B<svg class="ic" aria-hidden="true"><use href="#chevrons-up-down"/></svg></span><span class="send"><svg class="ic" aria-hidden="true"><use href="#arrow-up"/></svg></span></span></div>
+      <div class="field" aria-hidden="true"><span class="typed"></span><span class="field-row"><span class="pic"><svg class="ic" aria-hidden="true"><use href="#image"/></svg></span><span class="model">Qwen3.5&nbsp;4B<svg class="ic" aria-hidden="true"><use href="#chevrons-up-down"/></svg></span><span class="send"><svg class="ic" aria-hidden="true"><use href="#arrow-up"/></svg></span></span></div>
       <div class="sheet" role="dialog" aria-labelledby="sheet-title" hidden>
         <div class="sheet-card">
           <span class="disc strong"><svg class="ic" aria-hidden="true"><use href="#zap"/></svg></span>
           <p class="sheet-title" id="sheet-title">Open this address?</p>
+          <p class="sheet-name">noni.farm</p>
           <p class="sheet-note">https://noni.farm</p>
           <button type="button" class="go">Go ahead</button>
           <button type="button" class="cancel">Cancel</button>
@@ -95,21 +101,21 @@
   <h2 class="ask"><span>What can you do?</span></h2>
   <p class="say">Things on your phone, from one sentence. How far I go on my own depends on what you ask.</p>
   <div class="reach">
-    <div><h3>I do it, you can undo it</h3><ul><li><svg class="ic" aria-hidden="true"><use href="#calendar-plus"/></svg><span>Add lunch with Minji tomorrow at noon</span></li><li><svg class="ic" aria-hidden="true"><use href="#list-checks"/></svg><span>Remind me to call mom at 3pm tomorrow</span></li><li><svg class="ic" aria-hidden="true"><use href="#timer"/></svg><span>Set a 5 minute timer</span></li><li><svg class="ic" aria-hidden="true"><use href="#notebook-pen"/></svg><span>Make a note to buy milk</span></li></ul></div>
-    <div><h3>I ask you first</h3><ul><li><svg class="ic" aria-hidden="true"><use href="#trash-2"/></svg><span>Delete the lunch tomorrow</span></li><li><svg class="ic" aria-hidden="true"><use href="#globe"/></svg><span>Open noni.farm</span></li><li><svg class="ic" aria-hidden="true"><use href="#zap"/></svg><span>Run my Good Night shortcut</span></li><li><svg class="ic" aria-hidden="true"><use href="#brain"/></svg><span>Forget that I’m allergic to peanuts</span></li></ul></div>
-    <div><h3>You press the last button</h3><ul><li><svg class="ic" aria-hidden="true"><use href="#message-circle"/></svg><span>Text Sam that I’m 10 minutes late</span></li><li><svg class="ic" aria-hidden="true"><use href="#mail"/></svg><span>Write Dana an email about Friday</span></li><li><svg class="ic" aria-hidden="true"><use href="#phone"/></svg><span>Call mom</span></li></ul></div>
-    <div><h3>I just answer</h3><ul><li><svg class="ic" aria-hidden="true"><use href="#calendar"/></svg><span>What’s on my calendar tomorrow?</span></li><li><svg class="ic" aria-hidden="true"><use href="#battery-medium"/></svg><span>How much battery is left?</span></li><li><svg class="ic" aria-hidden="true"><use href="#file-text"/></svg><span>Write a function that sorts a list</span></li><li><svg class="ic" aria-hidden="true"><use href="#image"/></svg><span>What is in this picture?</span></li></ul></div>
+    <div><h3>I do it, you can undo it</h3><ul role="list"><li><svg class="ic" aria-hidden="true"><use href="#calendar-plus"/></svg><span>Add lunch with Minji tomorrow at noon</span></li><li><svg class="ic" aria-hidden="true"><use href="#list-checks"/></svg><span>Remind me to call mom at 3pm tomorrow</span></li><li><svg class="ic" aria-hidden="true"><use href="#timer"/></svg><span>Set a 5 minute timer</span></li><li><svg class="ic" aria-hidden="true"><use href="#notebook-pen"/></svg><span>Make a note to buy milk</span></li></ul></div>
+    <div><h3>I ask you first</h3><ul role="list"><li><svg class="ic" aria-hidden="true"><use href="#trash-2"/></svg><span>Delete the lunch tomorrow</span></li><li><svg class="ic" aria-hidden="true"><use href="#globe"/></svg><span>Open noni.farm</span></li><li><svg class="ic" aria-hidden="true"><use href="#zap"/></svg><span>Run my Good Night shortcut</span></li><li><svg class="ic" aria-hidden="true"><use href="#brain"/></svg><span>Forget that I’m allergic to peanuts</span></li></ul></div>
+    <div><h3>You press the last button</h3><ul role="list"><li><svg class="ic" aria-hidden="true"><use href="#message-circle"/></svg><span>Text Sam that I’m 10 minutes late</span></li><li><svg class="ic" aria-hidden="true"><use href="#mail"/></svg><span>Write Dana an email about Friday</span></li><li><svg class="ic" aria-hidden="true"><use href="#phone"/></svg><span>Call mom</span></li></ul></div>
+    <div><h3>I just answer</h3><ul role="list"><li><svg class="ic" aria-hidden="true"><use href="#calendar"/></svg><span>What’s on my calendar tomorrow?</span></li><li><svg class="ic" aria-hidden="true"><use href="#battery-medium"/></svg><span>How much battery is left?</span></li><li><svg class="ic" aria-hidden="true"><use href="#file-text"/></svg><span>Write a function that sorts a list</span></li><li><svg class="ic" aria-hidden="true"><use href="#image"/></svg><span>What is in this picture?</span></li></ul></div>
   </div>
   <p class="more">Every group of tools has a switch in Settings, and iOS asks for your permission the first time I need one. Places and Wikipedia use the internet, so they are off until you turn them on.</p>
 </section>
 
 <section class="turn wrap">
-  <h2 class="ask"><span>Where does what I say go?</span></h2>
+  <h2 class="ask"><span class="long">Where does <br>what I say go?</span></h2>
   <p class="say">Nowhere on its own. The model that answers you is a file on your iPhone.</p>
   <div class="border">
     <div class="inside">
       <h3>Stays on your iPhone</h3>
-      <ul><li>Your conversations</li><li>The pictures you give me</li><li>What I remember about you</li><li>Your notes</li><li>The AI model</li></ul>
+      <ul role="list"><li>Your conversations</li><li>The pictures you give me</li><li>What I remember about you</li><li>Your notes</li><li>The AI model</li></ul>
       <p>Conversations, memory and notes are encrypted while the iPhone is locked, if you use a passcode. If you back up to iCloud, they are in your backup.</p>
     </div>
     <div class="outside">
@@ -127,20 +133,20 @@
 </section>
 
 <section class="turn wrap">
-  <h2 class="ask"><span>Which model are you?</span></h2>
+  <h2 class="ask"><span class="longish">Which model <br>are you?</span></h2>
   <p class="say">The one you choose. I suggest three, and you can change or delete them whenever you like.</p>
-  <table class="models">
-    <thead><tr><td></td><th scope="col">Qwen3.5 4B</th><th scope="col">Qwen3.5 2B</th><th scope="col">Qwen3.5 35B A3B</th></tr></thead>
-    <tbody>
-      <tr><th scope="row">Download</th><td><b>2.7</b> GB</td><td><b>1.3</b> GB</td><td><b>22</b> GB</td></tr>
-      <tr><th scope="row">Right in our test</th><td><b>35</b> of 36</td><td><b>28</b> of 36</td><td><b>34</b> of 36</td></tr>
-      <tr><th scope="row">Made for</th><td>iPhones with 8 GB of memory</td><td>iPhones with less memory</td><td>iPhones with 8 GB of memory, when the answer can wait</td></tr>
+  <table class="models" role="table">
+    <thead role="rowgroup"><tr role="row"><td role="cell"></td><th scope="col" role="columnheader">Qwen3.5 4B</th><th scope="col" role="columnheader">Qwen3.5 2B</th><th scope="col" role="columnheader">Qwen3.5 35B&nbsp;A3B</th></tr></thead>
+    <tbody role="rowgroup">
+      <tr role="row"><th scope="row" role="rowheader">Download</th><td role="cell" data-model="Qwen3.5 4B"><b>2.7</b> GB</td><td role="cell" data-model="Qwen3.5 2B"><b>1.3</b> GB</td><td role="cell" data-model="Qwen3.5 35B A3B"><b>22</b> GB</td></tr>
+      <tr role="row"><th scope="row" role="rowheader">Right in our test</th><td role="cell" data-model="Qwen3.5 4B"><b>35</b> of 36</td><td role="cell" data-model="Qwen3.5 2B"><b>28</b> of 36</td><td role="cell" data-model="Qwen3.5 35B A3B"><b>34</b> of 36</td></tr>
+      <tr role="row"><th scope="row" role="rowheader">Made for</th><td role="cell" data-model="Qwen3.5 4B">iPhones with 8&nbsp;GB of memory</td><td role="cell" data-model="Qwen3.5 2B">iPhones with less memory</td><td role="cell" data-model="Qwen3.5 35B A3B">iPhones with 8&nbsp;GB of memory, when the answer can wait</td></tr>
     </tbody>
   </table>
-  <p class="more">Qwen3.5 35B A3B is larger than the iPhone’s memory, so I read it from storage as I answer. It is far more capable, but slow: a few seconds before each answer, then a few words a second. The first time it is loaded, getting ready can take a minute or two.</p>
-  <p class="more">Each of the three can read pictures, with one more file of 0.7 to 0.9 GB that you download once. Coding, writing, translation, and math and logic can each go to another model on your iPhone.</p>
+  <p class="more">Qwen3.5&nbsp;35B&nbsp;A3B is larger than the iPhone’s memory, so I read it from storage as I answer. It is far more capable, but slow: a few seconds before each answer, then a few words a second. The first time it is loaded, getting ready can take a minute or two.</p>
+  <p class="more">Each of the three can read pictures, with one more file of 0.7 to 0.9&nbsp;GB that you download once. Coding, writing, translation, and math and logic can each go to another model on your iPhone.</p>
   <p class="more">You can also bring your own: a chat model in the GGUF format, by its Hugging Face address or from the Files app. Models that Hugging Face marks as not for all audiences are refused. I do not open a model that cannot fit in your iPhone’s memory, and I do not download one when I can see that beforehand. Only a model made of many experts (MoE) can be larger than the memory, and I say so before the download.</p>
-  <p class="fine">The test: 36 requests in English, Korean and Japanese with all of noni’s tools, one run for each model, on a Mac with the same model files, December 2026. Qwen3.5 is an open model by the Qwen team, under the Apache 2.0 licence.</p>
+  <p class="fine">The test: 36 requests in English, Korean and Japanese with all of noni’s tools, one run for each model, on a Mac with the same model files, December 2026. Qwen3.5 is an open model by the Qwen team, under the Apache 2.0 license.</p>
 </section>
 
 <section class="turn wrap">
@@ -151,9 +157,9 @@
 
 <section class="turn wrap">
   <h2 class="ask"><span>How do I start?</span></h2>
-  <ol class="steps">
-    <li><h3>Get noni</h3><p>It is free, <a href="https://apps.apple.com/us/app/noni-ai-assistant/id6788587285">in the App Store</a>, for iPhones with iOS 26 or later. There is nothing to sign up for.</p></li>
-    <li><h3>Choose a model</h3><p>Download it once over Wi-Fi. Keep 1.8 GB free for the smallest, 3.2 GB for the middle one and 22.5 GB for the largest.</p></li>
+  <ol class="steps" role="list">
+    <li><h3>Get noni</h3><p>It is free, <a href="https://apps.apple.com/us/app/noni-ai-assistant/id6788587285">in the App Store</a>, for iPhones with iOS&nbsp;26 or later. There is nothing to sign up for.</p></li>
+    <li><h3>Choose a model</h3><p>Download it once over Wi-Fi. Keep 1.8&nbsp;GB free for the smallest, 3.2&nbsp;GB for the middle one and 22.5&nbsp;GB for the largest.</p></li>
     <li><h3>Ask</h3><p>From then on the answers need no connection.</p></li>
   </ol>
 </section>

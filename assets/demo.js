@@ -15,7 +15,7 @@
 
   // Under an answer, as in the app: when it was written and by which model. The time is the one
   // on the phone's clock above it.
-  const signature = () => make("p", "sig", new Date().toLocaleDateString("en-US", { month: "short", day: "numeric" }) + " at 9:41 AM · Qwen3.5 4B");
+  const signature = () => make("p", "sig", new Date().toLocaleDateString("en-US", { month: "short", day: "numeric" }) + " at 9:41\u00a0AM · Qwen3.5\u00a04B");
 
   const greeting = [
     "func greet(_ name: String) -> String {",
@@ -23,15 +23,17 @@
     "}",
   ].join("\n");
 
+  // A question of two lines is broken where the app breaks it, so that its bubble is as wide as its
+  // longer line.
   const examples = {
     lunch: {
-      ask: "Add lunch with Minji tomorrow at noon",
+      ask: "Add lunch with Minji tomorrow \nat noon",
       busy: "Looking at the calendar",
-      did: () => ["calendar-plus", "Event added", tomorrow() + " at 12:00 PM · Lunch with Minji", true],
+      did: () => ["calendar-plus", "Event added", tomorrow() + " at 12:00\u00a0PM · Lunch with Minji", true],
       say: "Lunch with Minji is on your calendar for tomorrow at noon.",
     },
     code: {
-      ask: "Write a Swift function that greets someone",
+      ask: "Write a Swift function that \ngreets someone",
       say: "Here is a function that greets someone:",
       code: greeting,
     },
@@ -43,7 +45,7 @@
       no: "All right, I left it closed.",
     },
     peanuts: {
-      ask: "Remember that I’m allergic to peanuts",
+      ask: "Remember that I’m allergic \nto peanuts",
       busy: "Writing it down",
       did: () => ["brain", "Remembered", "The user is allergic to peanuts"],
       say: "I’ll remember that you’re allergic to peanuts.",
@@ -69,11 +71,32 @@
     svg.append(use);
     return svg;
   };
-  const add = (element) => {
-    element.classList.add("arrive");
-    log.append(element);
+
+  /** Changes the conversation. What was there glides to its new place. */
+  const change = (work) => {
+    const rows = [...log.children], tops = rows.map((row) => row.getBoundingClientRect().top);
+    work();
     log.scrollTop = log.scrollHeight;
+    if (still.matches) return;
+    for (const row of rows) row.gliding?.cancel();
+    rows.forEach((row, index) => {
+      if (!row.isConnected) return;
+      const by = tops[index] - row.getBoundingClientRect().top;
+      if (Math.abs(by) < 1) return;
+      row.gliding = row.animate([{ transform: `translateY(${by}px)` }, { transform: "none" }], { duration: 240, easing: "cubic-bezier(.2, .8, .2, 1)" });
+    });
+  };
+  const add = (element, instead) => {
+    element.classList.add("arrive");
+    change(() => instead?.isConnected ? instead.replaceWith(element) : log.append(element));
     return element;
+  };
+
+  const askRow = (ask) => {
+    const row = make("p", "me"), lines = ask.split("\n");
+    row.append(lines[0], ...lines.slice(1).flatMap((line) => [make("br"), line]));
+    row.classList.toggle("two", lines.length > 1);
+    return row;
   };
 
   const busyRow = (text) => {
@@ -91,23 +114,30 @@
       const undo = make("button", "", "Undo");
       undo.type = "button";
       undo.addEventListener("click", () => {
-        undo.replaceWith(make("em", "", "Undone"));
+        const undone = make("em", "", "Undone");
+        undone.tabIndex = -1;
+        change(() => undo.replaceWith(undone));
+        undone.focus({ preventScroll: true, focusVisible: false });
         live.textContent = "Undone";
       });
       row.append(undo);
+      // Its second line does not fit beside the button: the row has corners. Without, it is a capsule.
+      row.classList.add("two");
     }
     return row;
   };
 
   const codeRow = (code) => {
     const block = make("div", "block"), top = make("div", "block-top"), copy = make("button"), label = make("span", "", "Copy");
+    let back;
     copy.type = "button";
     copy.append(icon("copy"), label);
     copy.addEventListener("click", async () => {
       try { await navigator.clipboard.writeText(code); } catch { return; }
       copy.firstChild.replaceWith(icon("check"));
-      label.textContent = "Copied";
-      setTimeout(() => {
+      label.textContent = live.textContent = "Copied";
+      clearTimeout(back);
+      back = setTimeout(() => {
         copy.firstChild.replaceWith(icon("copy"));
         label.textContent = "Copy";
       }, 1600);
@@ -117,63 +147,80 @@
     return block;
   };
 
-  /** Asks as the app does. True if the visitor lets noni go on. */
-  const permission = (focuses) => new Promise((answer) => {
-    sheet.hidden = false;
+  /** Asks as the app does. True if the visitor lets noni go on. Behind it nothing can be reached, and a
+      ring round the button is only for who came with the keyboard. */
+  let putAway = () => {};
+  const permission = (focuses, byKeyboard) => new Promise((answer) => {
     const go = sheet.querySelector(".go"), cancel = sheet.querySelector(".cancel");
-    if (focuses) go.focus({ preventScroll: true });
+    const behind = [...sheet.parentElement.children].filter((part) => part !== sheet && part !== live);
+    const focus = (button) => { if (focuses) button.focus({ preventScroll: true, focusVisible: byKeyboard }); };
     const close = (allowed) => {
+      putAway(allowed);
+      focus(picks.querySelector("[data-play=open]"));
+    };
+    putAway = (allowed = false) => {
       sheet.hidden = true;
+      for (const part of behind) part.inert = false;
       go.onclick = cancel.onclick = sheet.onkeydown = null;
-      if (focuses) picks.querySelector("[data-play=open]").focus({ preventScroll: true });
+      putAway = () => {};
       answer(allowed);
     };
+    sheet.hidden = false;
+    for (const part of behind) part.inert = true;
+    focus(go);
     go.onclick = () => close(true);
     cancel.onclick = () => close(false);
     sheet.onkeydown = (event) => { if (event.key === "Escape") close(false); };
   });
 
-  const play = async (name, { focuses = true } = {}) => {
+  /** `asked`: a visitor started it. What starts by itself is not read out and takes no focus. */
+  const play = async (name, { asked = true, byKeyboard = false } = {}) => {
     const mine = ++run, example = examples[name];
+    const tell = (text) => { if (asked) live.textContent = text; };
     const wait = async (time) => {
       if (!still.matches) await new Promise((done) => setTimeout(done, time));
       if (mine !== run) throw new Left();
     };
-    const write = async (text) => {
-      const line = add(make("p", "it"));
+    const write = async (text, instead) => {
+      const line = add(make("p", "it"), instead);
       line.setAttribute("aria-hidden", "true");
-      for (const word of text.split(/(?<= )/)) {
-        line.textContent += word;
-        log.scrollTop = log.scrollHeight;
-        await wait(45);
+      try {
+        for (const word of text.match(/\S+\s*/g)) {
+          change(() => { line.textContent += word; });
+          await wait(45);
+        }
+      } finally {
+        // Also when another example was started: no answer is left half written.
+        line.textContent = text;
+        line.removeAttribute("aria-hidden");
       }
-      line.removeAttribute("aria-hidden");
     };
     let busy;
-    typed.textContent = "";
+    putAway();
+    live.textContent = typed.textContent = "";
     demo.classList.remove("running");
     try {
       if (!still.matches) {
-        for (const letter of example.ask) {
+        for (const letter of example.ask.replace("\n", "")) {
           typed.textContent += letter;
+          log.scrollTop = log.scrollHeight;
           await wait(24);
         }
         await wait(320);
       }
       typed.textContent = "";
       demo.classList.add("running");
-      add(make("p", "me", example.ask));
+      add(askRow(example.ask));
       await wait(420);
       busy = add(busyRow("Thinking"));
       await wait(900);
       if (example.asksFirst) {
-        const allowed = await permission(focuses);
+        const allowed = await permission(asked, byKeyboard);
         await wait(280);
         if (!allowed) {
-          busy.remove();
-          await write(example.no);
+          await write(example.no, busy);
           add(signature());
-          live.textContent = example.no;
+          tell(example.no);
           return;
         }
       }
@@ -181,23 +228,22 @@
         busy.lastChild.textContent = example.busy;
         await wait(800);
       }
-      busy.remove();
       if (example.did) {
         const did = example.did();
-        add(didRow(did));
+        add(didRow(did), busy);
         await wait(420);
         await write(example.say);
         add(signature());
-        live.textContent = did[1] + ". " + example.say;
+        tell(did[1] + ". " + example.say);
       } else {
-        await write(example.say);
+        await write(example.say, busy);
         if (example.code) add(codeRow(example.code));
         add(signature());
-        live.textContent = example.say;
+        tell(example.say);
       }
     } catch (error) {
       if (!(error instanceof Left)) throw error;
-      busy?.remove();
+      if (busy?.isConnected) change(() => busy.remove());
     } finally {
       if (mine === run) demo.classList.remove("running");
     }
@@ -205,16 +251,17 @@
 
   const clear = () => {
     run += 1;
-    sheet.hidden = true;
+    putAway();
     log.replaceChildren();
     live.textContent = typed.textContent = "";
     demo.classList.remove("running");
   };
 
+  demo.classList.add("on");
   picks.hidden = again.disabled = false;
   picks.addEventListener("click", (event) => {
     const name = event.target.closest("[data-play]")?.dataset.play;
-    if (name) play(name);
+    if (name) play(name, { byKeyboard: event.detail === 0 });
   });
   again.addEventListener("click", () => {
     clear();
@@ -231,7 +278,7 @@
   const seen = new IntersectionObserver((entries) => {
     if (!entries.some((entry) => entry.isIntersecting)) return;
     seen.disconnect();
-    if (run === 1) play("lunch", { focuses: false });
+    if (run === 1) play("lunch", { asked: false });
   }, { threshold: 0.35 });
   seen.observe(demo);
 })();
