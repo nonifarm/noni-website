@@ -89,7 +89,7 @@ main:focus { outline: none; }
 .top nav a, .foot nav a { display: inline-flex; align-items: center; min-height: 44px; padding-inline: 14px; text-decoration: none; }
 nav a[aria-current] { text-decoration: underline; }
 .foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; margin-top: var(--turn); padding-block: 32px 48px; }
-.foot p { flex: 0 0 100%; max-width: 60em; color: var(--muted); font-size: .875rem; text-wrap: pretty; }
+.foot p { flex: 0 0 100%; padding-right: max(0px, 100% - 60em); color: var(--muted); font-size: .875rem; text-wrap: pretty; }
 
 /* The opening */
 .hero {
