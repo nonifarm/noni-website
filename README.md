@@ -21,7 +21,7 @@ The site sets no cookies, has no analytics and loads nothing from other hosts. T
 
 ## Which version the pages are about
 
-noni 2.3, since 2026-12-31. The owner asked for it on the day 2.3 (53) went to review, as for 2.2 on 2026-12-29: the privacy policy then says what the build under review does. Until Apple has approved it, the App Store has 2.2 and the site is ahead of it. Two places say so, in words that are also true afterwards: the small line under "How do I start?" and the first paragraph of `support/` ("If the App Store still shows you an earlier version, the new one is on its way"). They can go once 2.3 is out. The sentence "Before version 2.3 …" in `privacy/` stays: the policy is about 2.0 and later.
+noni 2.3, since 2026-12-31, the day 2.3 (53) went to review. The pages speak of it as the version that is out, and say nothing about a version that is coming: the owner wants it that way. The sentence "Before version 2.3 …" in `privacy/` stays: the policy is about 2.0 and later.
 
 What to look at when a version changes: the tools ("What can you do?"), what asks first, what goes out and when, the scores of the models, the phone on the first page (its buttons and icons are the app's), and the names of buttons and settings that `support/` quotes (they are in `ios/tools/gen_strings.py` of the app's repository).
 
