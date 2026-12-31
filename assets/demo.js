@@ -14,8 +14,12 @@
   };
 
   // Under an answer, as in the app: when it was written and by which model. The time is the one
-  // on the phone's clock above it.
-  const signature = () => make("p", "sig", new Date().toLocaleDateString("en-US", { month: "short", day: "numeric" }) + " at 9:41\u00a0AM · Qwen3.5\u00a04B");
+  // on the phone's clock above it. The app has its copy button beside it; here it is only drawn.
+  const signature = () => {
+    const row = make("p", "sig");
+    row.append(make("span", "", new Date().toLocaleDateString("en-US", { month: "short", day: "numeric" }) + " at 9:41\u00a0AM · Qwen3.5\u00a04B"), icon("copy"));
+    return row;
+  };
 
   const greeting = [
     "func greet(_ name: String) -> String {",
@@ -29,7 +33,7 @@
     lunch: {
       ask: "Add lunch with Minji tomorrow \nat noon",
       busy: "Looking at the calendar",
-      did: () => ["calendar-plus", "Event added", tomorrow() + " at 12:00\u00a0PM · Lunch with Minji", true],
+      did: () => ["calendar-plus", "Event added", "Lunch with Minji · " + tomorrow() + " at 12:00\u00a0PM", true],
       say: "Lunch with Minji is on your calendar for tomorrow at noon.",
     },
     code: {
@@ -47,7 +51,7 @@
     peanuts: {
       ask: "Remember that I’m allergic \nto peanuts",
       busy: "Writing it down",
-      did: () => ["brain", "Remembered", "The user is allergic to peanuts"],
+      did: () => ["brain", "Remembered", "The user is allergic to peanuts", true],
       say: "I’ll remember that you’re allergic to peanuts.",
     },
   };

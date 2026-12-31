@@ -24,7 +24,7 @@
 <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/icon-180.png">
 <link rel="preload" href="/assets/elms-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=d9e150d8">
+<link rel="stylesheet" href="/assets/site.css?v=f97ac380">
 </head>
 <body>
 <svg class="sprite" aria-hidden="true">
@@ -39,7 +39,7 @@
 <main id="main" tabindex="-1">
 <article class="doc wrap">
 <h1>Support</h1>
-<p>noni is an AI assistant that runs on your iPhone.</p>
+<p>noni is an AI assistant that runs on your iPhone. This page is about noni 2.3. If the App Store still shows you an earlier version, the new one is on its way.</p>
 <h2>Write to us</h2>
 <p class="mailto"><a href="mailto:support@noni.farm">support@noni.farm</a></p>
 <p>Please say which iPhone you have, which model you use and what you asked. Do not send passwords, or anything you want to keep to yourself.</p>
@@ -47,34 +47,42 @@
 <h2>What noni needs</h2>
 <ul>
 <li>An iPhone with iOS&nbsp;26 or later.</li>
-<li>Free space: about 1.8&nbsp;GB for the smallest suggested model, about 3.2&nbsp;GB for the middle one and about 22.5&nbsp;GB for the largest. Reading pictures takes one more file of 0.7 to 0.9&nbsp;GB.</li>
+<li>Free space: about 1.8&nbsp;GB for the smallest suggested model, about 3.2&nbsp;GB for the middle one and about 22.5&nbsp;GB for the largest. Reading photos takes one more file of 0.7 to 0.9&nbsp;GB.</li>
 <li>Wi-Fi for the download. Cellular data is used only if you turn on <strong>Use cellular data</strong>.</li>
 <li>Memory. Qwen3.5&nbsp;4B and Qwen3.5&nbsp;35B&nbsp;A3B are meant for iPhones with 8&nbsp;GB of memory. An iPhone with little memory may not be able to run a model at all. noni tells you before the download.</li>
 </ul>
 <h2>Questions</h2>
 <h3>How do I start?</h3>
-<p>Open noni and tap <strong>Get started</strong>. Choose a model and tap <strong>Download</strong>. When it has arrived, noni opens it and you can write.</p>
+<p>Open noni and tap <strong>Get started</strong>. The next screen shows what noni can use: tap <strong>Continue</strong>. Then choose a model and tap <strong>Download</strong>. When it has arrived, noni opens it and you can write.</p>
+<h3>What does noni ask me the first time?</h3>
+<p>After you tap <strong>Continue</strong>, iOS asks you about one thing after the other: calendars, reminders, contacts, alarms, notifications, music, steps and location. You can refuse any of them, and the rest still works. Places, Wikipedia, web pages and exchange rates use the internet. They are turned on at the same time, the screen says what goes where, and you can turn them off in noni’s settings. If you had noni before version 2.3, you see this screen once after the update.</p>
+<h3>What can I ask for?</h3>
+<p>More than 60 things: events and free time, reminders, alarms and timers, contacts, birthdays, calls, messages and mail, music in your library, your steps, files and QR codes, notes, places, Wikipedia, web pages, exchange rates, units, dates and time zones, other apps and your shortcuts. In Settings › <strong>Tools</strong> you see them in groups, each with a switch.</p>
 <h3>Which model should I choose?</h3>
 <p>noni marks one of its suggestions with <strong>Good for this iPhone</strong>. Qwen3.5&nbsp;4B gets dates and details right more often. Qwen3.5&nbsp;2B is smaller and faster and makes more mistakes.</p>
 <p>Qwen3.5&nbsp;35B&nbsp;A3B is 22&nbsp;GB and meant for iPhones with 8&nbsp;GB of memory. It is far more capable, but slow: it is larger than the iPhone’s memory, so noni reads it from storage as it answers. Expect a few seconds before each answer, and a few words a second. The first time it is loaded, getting ready can take a minute or two.</p>
 <h3>Can I use another model?</h3>
-<p>Yes, if it is a GGUF file that is made for conversation. Paste its Hugging Face address, or add a file from the Files app. noni refuses models that Hugging Face marks as not for all audiences. Other people made these models. They can be better or worse with noni’s tools, and they can answer in ways you do not like. Each has its own licence.</p>
+<p>Yes, if it is a GGUF file that is made for conversation. Paste its Hugging Face address, or add a file from the Files app. noni refuses models that Hugging Face marks as not for all audiences. Other people made these models. They can answer in ways you do not like. Each has its own licence.</p>
+<p>How well a model uses noni’s tools depends on the model. Gemma and Granite, for example, can use them too, not only Qwen. Very small models make more mistakes.</p>
 <p>noni does not open a model that cannot fit in your iPhone’s memory, and does not download one when it can see that beforehand. Only a model made of many experts (MoE) can be larger than the memory: noni reads it from storage, slowly, and says so before the download.</p>
 <h3>How do I change the model?</h3>
 <p>Tap the model’s name in the text box and choose another model that is on your iPhone. Under each answer, noni writes when it was written and which model wrote it.</p>
 <h3>Can different models do different work?</h3>
-<p>Yes. In Settings › <strong>Models for tasks</strong>, give coding, writing, translation, or math and logic to another model that is on your iPhone. When you ask for that kind of work, noni hands the request over and that model writes the answer. Switching takes a few seconds: only one model is in memory at a time.</p>
-<h3>Can noni look at pictures?</h3>
-<p>Yes. Tap the picture button in the text box, choose a picture and send it with your message. noni says what is in it, and reads text in it. Each model noni suggests needs one more file for this, 0.7 to 0.9&nbsp;GB, which is downloaded once: noni asks you when you tap the picture button, or you tap <strong>Add picture reading</strong> in the list of models.</p>
-<p>The picture is copied into noni, looked at by the model on your iPhone and sent nowhere. You choose it in iOS’s own photo picker, so noni has no access to your photo library.</p>
+<p>Yes. In Settings › <strong>Models for tasks</strong>, give coding, writing, translation, or math and logic to another model that is on your iPhone. Questions about photos can go to another model too, if your main one cannot read them. When you ask for that kind of work, noni hands the request over and that model writes the answer. Switching takes a few seconds: only one model is in memory at a time.</p>
+<h3>Can noni look at photos?</h3>
+<p>Yes. Tap the photo button in the text box, choose a photo and send it with your message. noni says what is in it, and reads text in it. Each model noni suggests needs one more file for this, 0.7 to 0.9&nbsp;GB, which is downloaded once: noni asks you when you tap the photo button, or you tap <strong>Add photo reading</strong> in the menu of the model in Settings.</p>
+<p>If your model cannot read photos, <strong>Send the text in the photo</strong> gives it only the words in the photo.</p>
+<p>The photo is copied into noni, looked at by the model on your iPhone and sent nowhere. You choose it in iOS’s own photo picker, so noni has no access to your photo library.</p>
+<h3>Do I have to keep noni open while a model downloads?</h3>
+<p>No. The download goes on with the screen off, and continues after an interruption.</p>
 <h3>The download stopped</h3>
 <p>Open the list of models and tap <strong>Continue the download</strong>. If it says “Waiting for a connection”, connect to Wi-Fi or turn on <strong>Use cellular data</strong>.</p>
 <h3>noni says the model could not be opened</h3>
 <p>The file may be damaged or too big for your iPhone. noni does not open a model that needs more memory than the iPhone has. Delete it and try a smaller one.</p>
-<h3>noni says it has no access to my calendar, reminders, contacts, alarms or location</h3>
-<p>Open the iPhone’s Settings › Apps › noni and allow it. Also look in noni’s own settings, under <strong>What noni can do</strong>, whether that group is on.</p>
+<h3>noni says it has no access to my calendar, reminders, contacts, alarms, music, steps or location</h3>
+<p>Open the iPhone’s Settings › Apps › noni and allow it. Also look in noni’s own settings, under <strong>Tools</strong>, whether that group is on.</p>
 <h3>noni does not find places near me</h3>
-<p><strong>Places and location</strong> is off until you turn it on in noni’s settings. It uses the internet: your search words and your location go to Apple Maps.</p>
+<p>Look in noni’s settings, under <strong>Tools</strong>, whether <strong>Places and location</strong> is on, and in the iPhone’s Settings › Apps › noni whether noni may use your location. Places need the internet: your search words and your location go to Apple Maps.</p>
 <h3>noni gave a wrong answer</h3>
 <p>That happens. noni is an AI, and a model that fits on a phone makes more mistakes than a large one. Check what matters. For health, law or money, ask a professional. In an emergency, call your local emergency number.</p>
 <h3>It is slow</h3>
@@ -83,35 +91,25 @@
 <p>noni can only write while it is on the screen. If you leave noni or turn the screen off, the answer waits, and noni tells you with a notification, <strong>Answer paused</strong>, if you allow notifications. Open noni and the answer goes on.</p>
 <p>noni also stops writing if the iPhone gets too hot. Let it cool down, then ask again.</p>
 <h3>Can noni search the web?</h3>
-<p>It can look things up in Wikipedia, if you turn <strong>Wikipedia</strong> on in noni’s settings. The words it looks up go to Wikipedia. It cannot use other websites.</p>
+<p>Not the whole web. It can look things up in Wikipedia and read whole articles there, and it can read a web page if you give it the address. noni gets the page from its site. You can turn this off in noni’s settings: <strong>Wikipedia and web pages</strong>.</p>
+<h3>Can noni tell me an exchange rate?</h3>
+<p>Yes. Only the two currency codes go to frankfurter.dev. The amount stays on your iPhone.</p>
+<h3>Can noni do something later?</h3>
+<p>Yes. Say when, for example “Every morning at 8, tell me what is on my calendar.” A notification comes at that time. Touch it, and noni does it. iOS does not let noni run a model by itself. You find these requests in Settings › <strong>Scheduled requests</strong>.</p>
 <h3>Does noni work without the internet?</h3>
-<p>Yes, once a model is on the iPhone. Finding and downloading models, places, Wikipedia, web addresses and some shortcuts need a connection.</p>
+<p>Yes, once a model is on the iPhone. Finding and downloading models, places, Wikipedia, web pages, exchange rates and some shortcuts need a connection.</p>
 <h3>Which languages does noni speak?</h3>
 <p>The app is in English. noni is told to answer in the language you write in. How well it does depends on the model.</p>
 <h3>How do I take something back?</h3>
-<p>Tap <strong>Undo</strong> under an event, a reminder, a timer, an alarm or a note that noni has just added. The button works until noni is closed. After that, change it in Apple’s Calendar, Reminders or in noni.</p>
-<h3>How do I delete my conversations?</h3>
-<p>One at a time in the list of conversations, or all of them in Settings › <strong>Delete all conversations</strong>. Settings › Privacy also deletes what noni remembers and your notes. If you delete the app, everything noni kept on this iPhone is deleted too.</p>
-<h3>Where are the models?</h3>
-<p>In the Files app: On My iPhone › noni › Models.</p>
-<h3>I used noni before version 2.0</h3>
-<p>Version 2.0 is a new app under the same name. It needs iOS&nbsp;26 and a model that you download. If an earlier version left AI model files on your iPhone, noni shows them where you choose a model.</p>
-<h2 id="next">From the next version on</h2>
-<p>The next version of noni is not in the App Store yet. These answers are about it. Until it is out, the ones above are right.</p>
-<h3>What does noni ask me the first time?</h3>
-<p>One screen shows what noni can use. Tap <strong>Continue</strong>, and iOS asks you about one thing after the other. You can refuse any of them, and the rest still works. Places, Wikipedia, web pages and exchange rates use the internet. They are turned on at the same time, the screen says so, and you can turn them off in noni’s settings.</p>
-<h3>Which models work with noni’s tools?</h3>
-<p>More than before: Gemma and Granite, for example, not only Qwen. How well one does still depends on the model, and very small ones make more mistakes.</p>
-<h3>Do I have to keep noni open while a model downloads?</h3>
-<p>No. The download goes on with the screen off, and continues after an interruption.</p>
-<h3>Can noni do something later?</h3>
-<p>Yes. Say when, for example “Every morning at 8, tell me what is on my calendar.” A notification comes at that time. Touch it, and noni does it. iOS does not let noni run a model by itself.</p>
-<h3>Can noni read a web page?</h3>
-<p>Yes, if you give it the address. noni gets the page from its site. It can also read whole Wikipedia articles.</p>
-<h3>Can noni tell me an exchange rate?</h3>
-<p>Yes. Only the two currency codes go to frankfurter.dev. The amount stays on your iPhone.</p>
+<p>Tap <strong>Undo</strong> under what noni has just added or changed, such as an event, a reminder, an alarm, a contact, a note or a file. The button works until noni is closed. After that, change it in Apple’s app or in noni.</p>
 <h3>How do I find an old conversation?</h3>
 <p>Search for its title in the list of past conversations. noni shows the search once there are eight.</p>
+<h3>How do I delete my conversations?</h3>
+<p>One at a time in the list of conversations, or all of them in Settings › <strong>Delete all conversations</strong>. Settings › Privacy also deletes what noni remembers, your notes and your scheduled requests. If you delete the app, everything noni kept on this iPhone is deleted too.</p>
+<h3>Where are the models, and the files noni makes?</h3>
+<p>In the Files app: On My iPhone › noni › Models, and On My iPhone › noni › Files.</p>
+<h3>I used noni before version 2.0</h3>
+<p>Version 2.0 is a new app under the same name. It needs iOS&nbsp;26 and a model that you download. If an earlier version left AI model files on your iPhone, noni shows them where you choose a model.</p>
 </article>
 </main>
 <footer class="foot wrap">

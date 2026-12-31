@@ -19,16 +19,10 @@ Browsers keep files for ten minutes. So that an old `site.css` never meets a new
 
 The site sets no cookies, has no analytics and loads nothing from other hosts. The privacy policy says so, and the Content-Security-Policy in every page holds it to that.
 
-## The next version (2026-12-31)
+## Which version the pages are about
 
-The owner wants the features of the next version written down before it is out. They stand apart, and each place says that the version is not in the App Store yet: the section `#next` of `index.html` ("Coming in the next version"), and `#next` in `privacy/` and `support/` ("From the next version on"). Nothing about them goes into the rest of the pages, which are about the version in the store.
+noni 2.3, since 2026-12-31. The owner asked for it on the day 2.3 (53) went to review, as for 2.2 on 2026-12-29: the privacy policy then says what the build under review does. Until Apple has approved it, the App Store has 2.2 and the site is ahead of it. Two places say so, in words that are also true afterwards: the small line under "How do I start?" and the first paragraph of `support/` ("If the App Store still shows you an earlier version, the new one is on its way"). They can go once 2.3 is out. The sentence "Before version 2.3 …" in `privacy/` stays: the policy is about 2.0 and later.
 
-When that version is out: move what those sections say into the pages, change what is no longer true there (places and Wikipedia are "off at first", "I cannot browse the web", "It cannot use other websites", iOS asks "the first time I need one"), and take the sections away.
-
-## Since noni 2.0 is in the App Store (2026-12-27)
-
-The line under the App Store badge that said the store still had 1.4 is gone. The page shows what is in the store. A feature of a later version stands only in the section for the next version, see above.
-
-Once the owner chose otherwise: on 2026-12-29 the pages were brought up to version 2.2 (pictures, Wikipedia, the 22 GB model, the model button, notifications, what cannot run is not downloaded) on the day 2.2 was uploaded for review, so that the privacy policy already said what the build under review does. Until 2.2 is out, the site is ahead of the store.
+What to look at when a version changes: the tools ("What can you do?"), what asks first, what goes out and when, the scores of the models, the phone on the first page (its buttons and icons are the app's), and the names of buttons and settings that `support/` quotes (they are in `ios/tools/gen_strings.py` of the app's repository).
 
 If wanted, in the `<head>` of `index.html`: `<meta name="apple-itunes-app" content="app-id=6788587285">`, Safari's own banner on an iPhone.
